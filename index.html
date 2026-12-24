@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 動畫總表</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#17202e;--dim:#5a6678;--line:#cfd6df;--w:#1f5fa8;--p:#b8336a;--s:#1d7a4f;--a:#b04a12;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10151d;--card:#1a212c;--ink:#e8edf4;--dim:#9ba8ba;--line:#323d4d;--w:#7fb4f0;--p:#f08db3;--s:#74cf9f;--a:#f2a06b;--on:#10151d;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PingFang HK","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;padding-bottom:96px}
+main,header{max-width:1120px;margin:auto;padding:0 20px}
+header{padding-top:32px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 4px;font-weight:800}
+p{margin:0;color:var(--dim)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--c,var(--w));outline-offset:2px}
+.w{--c:var(--w)}.p{--c:var(--p)}.s{--c:var(--s)}.a{--c:var(--a)}
+/* 全年月曆：十二格，得四格有番 */
+#year{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
+.q{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:4px;padding:12px 14px;text-align:left;min-width:0}
+.q b{font-size:34px;line-height:1;color:var(--c);font-weight:800}
+.q b small{font-size:16px;margin-left:2px}
+.q span{display:block;font-size:14px;color:var(--dim);margin-top:6px;font-variant-numeric:tabular-nums}
+.q[aria-pressed=true]{background:var(--c);border-color:var(--c)}
+.q[aria-pressed=true] *{color:var(--on)}
+.tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+#find{flex:1 1 240px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.tools label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+h2{font-size:22px;margin:24px 0 8px;color:var(--c)}
+.day{display:grid;grid-template-columns:76px 1fr;border-top:1px solid var(--line);padding:10px 0}
+.day h3{margin:10px 0 0;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.day h3 small{display:block;font-size:13px;font-weight:400;color:var(--dim)}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px}
+.it{display:flex;gap:10px;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px;cursor:pointer;min-width:0}
+.it:hover{border-color:var(--c)}
+.it input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--c)}
+.it div{min-width:0;overflow-wrap:anywhere}
+.it small{display:block;color:var(--dim);font-size:13px;line-height:1.4}
+.it:has(:checked){border-color:var(--c);box-shadow:inset 4px 0 var(--c)}
+.none{padding:32px 0}
+#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+#bar>div{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#bar strong{font-size:24px;font-variant-numeric:tabular-nums}
+.btn{padding:10px 18px;min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.big{font-size:clamp(48px,10vw,88px);font-weight:800;line-height:1.1;color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td:first-child,td:last-child,th:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--dim)}
+tbody th{color:var(--c);border-top:3px solid var(--c)}
+td small{display:none;color:var(--dim)}
+#warn{color:var(--a);margin-top:8px}
+@media(max-width:640px){
+ main,header{padding-left:14px;padding-right:14px}
+ #year{gap:6px;margin:16px 0}.q{padding:8px}.q b{font-size:24px}.q b small{font-size:13px}.q span{font-size:12px}
+ .day{grid-template-columns:54px 1fr}.day h3{font-size:16px}
+ .jp{display:none}td small{display:block}th,td{padding:8px}
+}
+@media print{#bar,.acts{display:none}body{background:#fff;padding:0}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="title" tabindex="-1">2026 動畫總表</h1>
+<p id="sub">剔低你今年睇過嘅動畫，再生成你嘅清單。</p>
+<p id="warn" hidden>呢個瀏覽器儲存唔到記錄，閂咗頁面啲剔會冇咗。</p>
+</header>
+<main>
+<div id="pick">
+ <div id="year" role="group" aria-label="揀季度"></div>
+ <div class="tools">
+  <input id="find" type="search" placeholder="搵動畫（四季一齊搵）" aria-label="搵動畫，中文或者日文">
+  <label><input id="only" type="checkbox"> 淨係睇已剔</label>
+ </div>
+ <div id="list"></div>
+</div>
+<div id="result" hidden></div>
+</main>
+<div id="bar"><div><span>睇咗 <strong id="n" aria-live="polite">0</strong> 套</span><button class="btn go" id="go">生成我嘅表</button></div></div>
+<script>
+/* ===== 動畫資料 =====
+   每行一套：中文名|日文名|首播（月/日）
+   想加、改、刪，直接改呢度就得。改日文名會令嗰套嘅剔重設。 */
+const DATA = {
+"1": `青之壬生浪 芹澤暗殺篇|青のミブロ 芹沢暗殺編|12/20
+不死不運 凜冬篇|アンデッドアンラック ウィンター編|12/25
+輝夜姬想讓人告白 邁向大人的階梯|かぐや様は告らせたい 大人への階段|12/31
+泛而不精的我被逐出了勇者隊伍|勇者パーティを追い出された器用貧乏|1/3
+判處勇者刑|勇者刑に処す 懲罰勇者9004隊刑務記録|1/3
+Fate/strange Fake|Fate/strange Fake|1/3
+現在的是哪一個多聞！？|多聞くん今どっち！？|1/3
+花樣少年少女|花ざかりの君たちへ|1/4
+魔術師庫諾看得見一切|魔術師クノンは見えている|1/4
+異國日記|違国日記|1/4
+MF GHOST 燃油車鬥魂 第三季|MFゴースト 3rd Season|1/4
+打工仔的拷問日常|拷問バイトくんの日常|1/4
+貴族轉生～得天眷顧一出生就獲得最強力量～|貴族転生～恵まれた生まれから最強の力を得る～|1/4
+有栖川煉其實是個女生吧。|有栖川煉ってホントは女なんだよね。|1/4
+草莓哀歌～缺根筋的活潑妹妹與無法釋懷的哥哥～|イチゴ哀歌～雑で生イキな妹と割り切れない兄～|1/4
+北斗之拳 拳王軍雜魚們的輓歌|北斗の拳 拳王軍ザコたちの挽歌|1/5
+可以幫忙洗乾淨嗎？|綺麗にしてもらえますか。|1/5
+正義使者 -我的英雄學院之非法英雄- 第二季|ヴィジランテ -僕のヒーローアカデミア ILLEGALS- 第2期|1/5
+黃金神威 最終章|ゴールデンカムイ 最終章|1/5
+青梅竹馬的戀愛喜劇無法成立|幼馴染とはラブコメにならない|1/5
+身為魔族的我 想向勇者小隊的可愛女孩告白|勇者パーティにかわいい子がいたので、告白してみた。|1/6
+異世界的處置依社畜而定|異世界の沙汰は社畜次第|1/6
+午夜的傾心旋律|真夜中ハートチューン|1/6
+鎧真傳|鎧真伝サムライトルーパー|1/6
+達爾文事變|ダーウィン事変|1/6
+阿爾涅事件簿|アルネの事件簿|1/6
+29歲單身中堅冒險家的日常|29歳独身中堅冒険者の日常|1/7
+魔王的女兒太溫柔了！！|魔王の娘は優しすぎる！！|1/7
+靈異教師神眉 第二季|地獄先生ぬ〜べ〜 第2クール|1/7
+優雅貴族的休假指南|穏やか貴族の休暇のすすめ。|1/7
+靠死亡遊戲混飯吃。|死亡遊戯で飯を食う。|1/7
+魔都精兵的奴隸 第二季|魔都精兵のスレイブ2|1/8
+透明男子與人類女孩～兩人遲早會成為夫妻～|透明男と人間女〜そのうち夫婦になるふたり〜|1/8
+厄里斯的聖杯|エリスの聖杯|1/8
+咒術迴戰 死滅迴游 前篇（第三季）|呪術廻戦 第3期 死滅回游 前編|1/8
+「憑妳也想討伐魔王？」被勇者小隊逐出隊伍，只好在王都自在過活|「お前ごときが魔王に勝てると思うな」と勇者パーティを追放されたので、王都で気ままに暮らしたい|1/8
+終究，與你相戀。 第二季|どうせ、恋してしまうんだ。 第2期|1/8
+蘑菇魔女|シャンピニオンの魔女|1/8
+高校！奇面組|ハイスクール！奇面組|1/9
+DARK MOON：月之神壇|DARK MOON -黒の月:月の祭壇-|1/9
+和機器人啪啪啪能算在經驗次數裡嗎？|アンドロイドは経験人数に入りますか？？|1/9
+地獄模式～喜歡挑戰特殊成就的玩家在廢設定的異世界成為無雙～|ヘルモード ～やり込み好きのゲーマーは廃設定の異世界で無双する～|1/9
+炎炎消防隊 參之章 下半季|炎炎ノ消防隊 参ノ章 第2クール|1/9
+轉生之後的我變成了龍蛋|転生したらドラゴンの卵だった|1/10
+安逸領主的愉快領地防衛|お気楽領主の楽しい領地防衛|1/10
+TRIGUN STARGAZE|TRIGUN STARGAZE|1/10
+DEAD ACCOUNT 死亡帳號|デッドアカウント|1/10
+非人學生與厭世教師|人外教室の人間嫌い教師|1/10
+勇者之渣|勇者のクズ|1/10
+皎潔深宵之月|うるわしの宵の月|1/11
+相反的你和我|正反対な君と僕|1/11
+神八小妹不可怕|カヤちゃんはコワくない|1/11
+被鄰國王子溺愛的反派千金|悪役令嬢は隣国の王太子に溺愛される|1/11
+火喰鳥 羽州破鳶組|火喰鳥 羽州ぼろ鳶組|1/11
+地獄樂 第二季|地獄楽 第二期|1/11
+公主殿下，「拷問」的時間到了 第二季|姫様“拷問”の時間です 第2期|1/12
+葬送的芙莉蓮 第二季|葬送のフリーレン 第2期|1/16
+金牌得主 第二季|メダリスト 第2期|1/24
+我推的孩子 第三季|【推しの子】第3期|1月
+闇芝居 第十六季|闇芝居 十六期|1月
+元祖！BanG Dream醬|元祖！バンドリちゃん|跨季
+GNOSIA|グノーシア|跨季
+數碼寶貝 BEATBREAK|DIGIMON BEATBREAK|跨季
+藍色管弦樂 第二季|青のオーケストラ Season2|跨季
+SI-VIS：英雄之聲|SI-VIS: The Sound of Heroes|跨季
+科學×冒險 絕境求生手冊 第二季|科学×冒険サバイバル！ 第2シリーズ|跨季`,
+"4": `動物狂想曲 最終季 Part 2|BEASTARS FINAL SEASON Part 2|3/7
+飆馬野郎 JOJO的奇妙冒險 1st STAGE|スティール・ボール・ラン ジョジョの奇妙な冒険 1st STAGE|3月
+這樣高大的女孩子你喜歡嗎？|大きい女の子は好きですか？|3/13
+春夏秋冬代行者 春之舞|春夏秋冬代行者 春の舞|3/28
+忍者亂太郎 第34季|忍たま乱太郎 34シリーズ|3/30
+在異世界獲得超強能力的我，在現實世界照樣無敵 TV特別篇|異世界でチート能力を手にした俺は、現実世界をも無双する TVSP|3/30
+異獸魔都 第二季|ドロヘドロ Season2|4/1
+歡迎來到實力至上主義的教室 第四季 2年級篇 第一學期|ようこそ実力至上主義の教室へ 4th Season 2年生編1学期|4/1
+大賢者里德爾的時間逆行|大賢者リドルの時間逆行|4/1
+終末起點 第二季|最強の王様、二度目の人生は何をする？ Season2|4/1
+轉生成自動販賣機的我今天也在迷宮徘徊 第三季|自動販売機に生まれ変わった俺は迷宮を彷徨う 3rd season|4/1
+加油！中村同學！！|ガンバレ！中村くん！！|4/1
+溜掉的大魚比不上自己釣到的魚|逃がした魚は大きかったが釣りあげた魚が大きすぎた件|4/1
+Dr.STONE 新石紀 SCIENCE FUTURE 第三季度|Dr.STONE SCIENCE FUTURE 第3クール|4/2
+冰之城牆|氷の城壁|4/2
+你又被殺了呢，偵探大人|また殺されてしまったのですね、探偵様|4/2
+灰原同學重返過去，開啟所向無敵的第二輪青春遊戲|灰原くんの強くて青春ニューゲーム|4/2
+輪迴的花瓣|リィンカーネーションの花弁|4/2
+霧尾粉絲後援會|霧尾ファンクラブ|4/2
+米之神！女孩們|こめかみっ！ガールズ|4/2
+關於我轉生變成史萊姆這檔事 第四季|転生したらスライムだった件 第4期|4/3
+關於我在無意間被隔壁的天使變成廢柴這件事 第二季|お隣の天使様にいつの間にか駄目人間にされていた件 第2期|4/3
+凍結地球|スノウボールアース|4/3
+吞噬魔物的冒險者|魔物喰らいの冒険者～俺だけ魔物を喰らって強くなる～|4/3
+黃泉使者|黄泉のツガイ|4/4
+朱音落語|あかね噺|4/4
+MAO 摩緒|MAO|4/4
+入間同學入魔了！ 第四季|魔入りました！入間くん 第4シリーズ|4/4
+小書痴的下剋上 領主的養女|本好きの下剋上 領主の養女|4/4
+主播女孩重度依賴|NEEDY GIRL OVERDOSE|4/4
+容易對付的惡魔大人|カナン様はあくまでチョロい|4/4
+楠木邸的神明庭院|神の庭付き楠木邸|4/4
+最強的職業不是勇者也不是賢者好像是鑑定士（暫）的樣子？|最強の職業は勇者でも賢者でもなく鑑定士（仮）らしいですよ？|4/4
+拉拉熊|リラックマ|4/4
+鼠小弟的小背心|ねずみくんのチョッキ|4/4
+女僕小姐的貪吃日常|メイドさんは食べるだけ|4/5
+鑽石王牌 act2 第二季|ダイヤのA actII -Second Season-|4/5
+魔法姊妹露露特莉莉|魔法の姉妹ルルットリリィ|4/5
+ONE PIECE 艾爾帕布篇|ONE PIECE エルバフ編|4/5
+GHOST CONCERT：失落之歌|ゴーストコンサート : missing Songs|4/5
+雞鬥士|ニワトリ・ファイター|4/5
+茉莉花同學的好感度壞得很徹底|茉莉花ちゃんの好感度はぶっ壊れている|4/5
+淫獄團地|インゴクダンチ|4/5
+拜託了偶像公主|おねがいアイプリ|4/5
+魔法帽的工作室|とんがり帽子のアトリエ|4/6
+日本三國|日本三國|4/6
+LIAR GAME 詐欺遊戲|LIAR GAME|4/6
+異世界悠閒農家2|異世界のんびり農家2|4/6
+木頭風紀委員和迷你裙JK的故事|ポンコツ風紀委員とスカート丈が不適切なJKの話|4/6
+自稱惡役千金的未婚妻觀察紀錄。|自称悪役令嬢な婚約者の観察記録。|4/6
+星際大戰：摩爾 暗影之主|スター・ウォーズ：モール／シャドウ・ロード|4/6
+婚姻劇毒|マリッジトキシン|4/7
+我和班上第二可愛的女生成為朋友|クラスで2番目に可愛い女の子と友だちになった|4/7
+左撇子艾倫|左ききのエレン|4/7
+成為悲劇元兇的最強異端，最後頭目女王為了人民犧牲奉獻 第二季|悲劇の元凶となる最強外道ラスボス女王は民の為に尽くします。 Season2|4/7
+女神「異世界轉生想成為什麼」我「勇者的肋骨」|女神「異世界転生何になりたいですか」 俺「勇者の肋骨で」|4/7
+複製品的我也會談戀愛。|レプリカだって、恋をする。|4/7
+我回來了，他又來打擾了！|ただいま、おじゃまされます！|4/7
+百鬼夜行抄|百鬼夜行抄|4/7
+Re：從零開始的異世界生活 第四季 喪失篇|Re:ゼロから始める異世界生活 4th season 喪失編|4/8
+出租女友 第五季|彼女、お借りします 第5期|4/8
+哪裡有溫柔對待阿宅的辣妹！？|オタクに優しいギャルはいない！？|4/8
+淡島百景|淡島百景|4/9
+女騎士成為蠻族新娘|姫騎士は蛮族の嫁|4/9
+庫吉馬唱歌的家|クジマ歌えば家ほろろ|4/9
+神之雫（神之水滴）|神の雫|4/10
+上伊那牡丹，醉姿如百合|上伊那ぼたん、酔へる姿は百合の花|4/10
+弱弱老師|よわよわ先生|4/11
+殺手青春|キルアオ|4/11
+北斗之拳 -FIST OF THE NORTH STAR-|北斗の拳 -FIST OF THE NORTH STAR-|4/11
+一疊間漫畫咖啡廳日常！|一畳間まんきつ暮らし！|4/11
+夜櫻家大作戰 第二季|夜桜さんちの大作戦 第2期|4/12
+杖與劍的魔劍譚 第二季|杖と剣のウィストリア 第2期|4/12
+黑貓與魔女的教室|黒猫と魔女の教室|4/12
+三年生阿貝 QQ小芝麻|小3アシベ QQゴマちゃん|4/12
+小鯊鯊出門去 第二季|おでかけ子ザメ シーズン2|4/12
+Kumarba 第三季|クマーバ シーズン3|4/12
+想結束這場「我愛你」的遊戲|愛してるゲームを終わらせたい|4/14
+CANDY CARIES 蛀在糖糖裡|キャンディーカリエス|4/15
+蒲公英|だんでらいおん|4/16
+我的英雄學院「More」|僕のヒーローアカデミア「More」|5/2
+刃牙道：無敵武士 第二季度|刃牙道 第2クール|6/18`,
+"7": `無自覺聖女今天也無意識地釋放力量|無自覚聖女は今日も無意識に力を垂れ流す|6/30
+女主角？聖女？都不對，我是雜役女僕（自豪）！|ヒロイン？聖女？いいえ、オールワークスメイドです（誇）！|7/1
+地球大好き！きっくん|地球大好き！きっくん|7/1
+LV999的村民|LV999の村人|7/1
+落第賢者的學院無雙～第二次轉生的S級開外掛魔術師冒險錄～|落第賢者の学院無双～二度目の転生、Sランクチート魔術師冒険録～|7/1
+BanG Dream！YUME∞MITA|バンドリ！ ゆめ∞みた|7/2
+THE WORLD IS DANCING 世界在起舞|ワールド イズ ダンシング|7/2
+令和妖神斑小姐|令和のダラさん|7/2
+花樣少年少女 第二季|花ざかりの君たちへ 第2期|7/2
+文豪野犬 汪！ 第二季|文豪ストレイドッグス わん！2|7/2
+少女怪獸焦糖戀心|乙女怪獣キャラメリゼ|7/2
+遭到流放的轉生重騎士憑藉遊戲知識大開無雙|追放された転生重騎士はゲーム知識で無双する|7/2
+尼古喵喵|ヤニねこ|7/2
+畫完這個再去死|これ描いて死ね|7/3
+我家的弟弟們真是讓您費心了|うちの弟どもがすみません|7/3
+地獄模式～喜歡挑戰特殊成就的玩家在廢設定的異世界成為無雙～ 第二季|ヘルモード ～やり込み好きのゲーマーは廃設定の異世界で無双する～ 2nd Season|7/3
+從後面來的神威先生|うしろの正面カムイさん|7/3
+穹廬下的魔女|天幕のジャードゥーガル|7/4
+貓與龍|猫と竜|7/4
+BLACK TORCH 闇黑燈火|BLACK TORCH|7/4
+岩元前輩的推薦|岩元先輩ノ推薦|7/4
+相反的你和我 第二季|正反対な君と僕 第2期|7/5
+二十世紀電氣目錄|二十世紀電氣目録 ユーレカ・エヴリカ|7/5
+超超超超超喜歡你的100個女朋友 第三季|君のことが大大大大大好きな100人の彼女 第3期|7/5
+Grow Up Show～向日葵馬戲團～|グロウアップショウ ～ひまわりのサーカス団～|7/5
+才女的侍從 在滿是高嶺之花的貴族學校暗中照顧學院第一大小姐|才女のお世話|7/5
+魔法少女奈葉 EXCEEDS Gun Blaze Vengeance|魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance|7/5
+鐵鍋料理王|鉄鍋のジャン！|7/5
+ONE PIECE HEROINES|ONE PIECE HEROINES|7/5
+說了不打算愛我的公爵繼承人，不知為何對我寵愛有加|『きみを愛する気はない』と言った次期公爵様がなぜか溺愛してきます|7/5
+世界最強後衛～迷宮國的新人探索者～|世界最強の後衛 ～迷宮国の新人探索者～|7/5
+鬼的新娘|鬼の花嫁|7/5
+魔法光源股份有限公司 第二季|株式会社マジルミエ 第2期|7/5
+Let's Go 怪奇組|レッツゴー怪奇組|7/5
+GRAND BLUE 碧藍之海 第三季|ぐらんぶる Season 3|7/6
+轉學後班上的清純可愛美少女，竟是小時候玩在一起的哥兒們|転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件|7/6
+骸骨騎士大人異世界冒險中 第二季|骸骨騎士様、只今異世界へお出掛け中Ⅱ|7/6
+與奔馳於透明之夜的你，談一場看不見的戀愛。|透明な夜に駆ける君と、目に見えない恋をした。|7/6
+最強廢渣皇子暗中活躍於帝位之爭|最強出涸らし皇子の暗躍帝位争い|7/6
+暴怒千金發誓復仇。～憑藉魔導書之力打垮祖國～|ブチ切れ令嬢は報復を誓いました。～魔導書の力で祖国を叩き潰します～|7/6
+無用聖女的異世界美食之旅 憑藉隱藏技能召喚露營車|捨てられ聖女の異世界ごはん旅 隠れスキルでキャンピングカーを召喚しました|7/6
+碧藍航線 微速前進！2！！|アズールレーン びそくぜんしんっ！にっ！！|7/6
+說出這邊交給我你們先走以後十年過去成了傳說。|ここは俺に任せて先に行けと言ってから10年がたったら伝説になっていた。|7/6
+再見菈菈|さよならララ|7/6
+鬥球女彈子|炎の闘球女 ドッジ弾子|7/6
+北斗之拳 拳王軍雜魚們的輓歌 第二季度|北斗の拳 拳王軍ザコたちの挽歌 第2クール|7/6
+あはれ！名作くん|あはれ！名作くん|7/6
+與妳相戀到生命盡頭|きみが死ぬまで恋をしたい|7/7
+攻殼機動隊 THE GHOST IN THE SHELL|攻殻機動隊 THE GHOST IN THE SHELL|7/7
+感謝對戰。～大小姐才不玩格鬥遊戲～|対ありでした。～お嬢さまは格闘ゲームなんてしない～|7/7
+奇招百出的維多利亞|手札が多めのビクトリア|7/7
+拯救替身千金的是冷酷無情冰之王子的愛|身代わり令嬢を救ったのは冷酷無慈悲な氷の王子の愛でした|7/7
+赤河戀影|天は赤い河のほとり|7/7
+鎧真傳 第二季度|鎧真伝サムライトルーパー 第2クール|7/7
+幼女戰記 第二季|幼女戦記Ⅱ|7/8
+鄉下大叔成為劍聖 第二季|片田舎のおっさん、剣聖になるⅡ|7/8
+Clevatess II－魔獸之王與虛假的勇者傳承－|クレバテスⅡ-魔獣の王と偽りの勇者伝承-|7/8
+女性向遊戲世界對路人角色很不友好 第二季|乙女ゲー世界はモブに厳しい世界です2|7/8
+不虐待我的繼母與繼姐|いびってこない義母と義姉|7/8
+盜墓王|盗掘王|7/8
+澈底對你成癮|パーフェクトアディクション|7/8
+躲在超市後門抽菸的兩人|スーパーの裏でヤニ吸うふたり|7/9
+梅比烏斯之塵|メビウス・ダスト|7/9
+雷霆3人組|サンダー3|7/9
+從0位居民開始的邊境領主大人|領民0人スタートの辺境領主様|7/10
+Code Geass 奪還的羅賽（TV版）|コードギアス 奪還のロゼ|7/10
+香蕉喵 10週年紀念特別篇|ばなにゃ あっとほーむぱーてぃー|7/10
+我是不才惡女～雛宮蝶鼠互換傳～|ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～|7/12
+花織即使是轉生也想打架|花織さんは転生しても喧嘩がしたい|7/12
+プラノサウルス ガチコセイブツ部|プラノサウルス ガチコセイブツ部|7/12
+無職轉生～到了異世界就拿出真本事～ 第三季|無職転生Ⅲ ～異世界行ったら本気だす～|7/13
+闇芝居 第十七季|闇芝居 十七期|7/13
+擅長逃跑的殿下 第二季|逃げ上手の若君 第二期|7/17
+人造人009 涅墨西斯|サイボーグ009 ネメシス|7/19
+BLEACH 死神 千年血戰篇 -禍進譚-|BLEACH 千年血戦篇 -禍進譚-|7/25
+星際大戰：視界／第九位絕地|スター・ウォーズ：ビジョンズ／九人目のジェダイ|8/5
+THE RIBBON HERO 緞帶英雄|THE RIBBON HERO|8/8
+Re：從零開始的異世界生活 第四季 奪還篇|Re:ゼロから始める異世界生活 4th season 奪還編|8/12
+Fate/Grand Order 搞不懂的藤丸立香 第四季|Fate/Grand Order 藤丸立香はわからない Season 4|8/14
+怪獸8號「鳴海的平日」|怪獣8号「鳴海の平日」|9/5
+Ghost Meets Gal!|ごーすと・みーつ・ぎゃる！|9/5
+飆馬野郎 JOJO的奇妙冒險 2nd & 3rd STAGE|スティール・ボール・ラン ジョジョの奇妙な冒険 2nd & 3rd STAGE|9/25
+名偵探柯南 第30號殺人事件|名探偵コナン 30号殺人事件|9/25`,
+"10": `轉生貴族憑鑑定技能扭轉人生 第三季|転生貴族、鑑定スキルで成り上がる 第3期|9/27
+LEGO ONE PIECE|LEGO ONE PIECE|9/29
+新網球王子 U-17 WORLD CUP 決賽成員決定戰|新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦|9/30
+轉生就是劍 第二季|転生したら剣でしたⅡ|9/30
+樂樂飯店|楽楽飯店|9月
+FX戰士久留美|FX戦士くるみちゃん|10/1
+冰之城牆 第二季|氷の城壁 第2期|10/1
+向滿身瘡痍的聖女獻上復仇 第二季|傷だらけ聖女より報復をこめて Season2|10/1
+藥師少女的獨語 第三季|薬屋のひとりごと 第3期|10/2
+桃源暗鬼～日光・華嚴之瀧篇～|桃源暗鬼 ～日光・華厳の滝編～|10/2
+東京復仇者 三天戰爭篇|東京リベンジャーズ 三天戦争編|10/2
+蒼藍傳承 威爾許＆謝達|蒼き伝承 ウェルシュ＆シェダー|10/2
+神匠～道具的力量～（Tempal）|テムパル～アイテムの力～|10/2
+KERORO軍曹☆|ケロロ軍曹☆|10/3
+轉生哥布林有問題嗎？|転生ゴブリンだけど質問ある？|10/3
+七葉樹王國的七名騎士|マロニエ王国の七人の騎士|10/3
+幻想水滸傳 The Anime|幻想水滸伝|10/3
+羅梅莉亞戰記|ロメリア戦記|10/3
+轉生後的大聖女，極力隱瞞聖女的身分|転生した大聖女は、聖女であることをひた隠す|10/3
+黑色五葉草 第二季|ブラッククローバー 2nd Season|10/3
+#尋找殭屍中|#ゾンビさがしてます|10/3
+至高之力（VERTEX FORCE）|バーテックスフォース|10/3
+魔法★探險家|マジカル★エクスプローラー|10/3
+學生會也有洞！|生徒会にも穴はある！|10/3
+亂馬1/2 第三季|らんま1/2 第3期|10/3
+用【循環利息】強制收回借出的魔力|貸した魔力は【リボ払い】で強制徴収|10/3
+鼠小弟的小背心 第二季|ねずみくんのチョッキ 2期|10/3
+白海豹 Sirotan|しろたん|10/3
+青春之箱 第二季|アオのハコ Season2|10/4
+青之蘆葦 第二季|アオアシ Season2|10/4
+一覺醒來就有了最強裝備跟太空船，決定以自家獨棟建築為目標當傭兵自由過活|目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい|10/4
+大叔喜歡可愛小玩意|おじさんはカワイイものがお好き。|10/4
+魔法姊妹露露特莉莉 Part 2|魔法の姉妹ルルットリリィ 第2クール|10/4
+TANK CHAIR 戰車椅子|TANK CHAIR-戦車椅子-|10/4
+極致軟弱千金小姐，不小心答應了精明未婚夫的賭局|弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった|10/4
+殺手旅店 第二季|ホテル・インヒューマンズ 第2期|10/4
+來自遠方|彼方から|10/4
+滑鼠游標好像變得能操控現實，那我要點瘋狂點擊女孩子|マウスカーソルで現実を操作できるようになったので、女の子をいっぱいクリックしまーす|10/4
+女友的朋友|彼女の友達|10/4
+不擅交際的未亡人雪女與詛咒戒指|人付き合いが苦手な未亡人の雪女さんと呪いの指輪|10/4
+與暗黑召喚師秘密戀愛中|ダークサモナーとデキている|10/4
+狸貓與狐狸|タヌキとキツネ|10/4
+你好，身為魔女的我，被心上人委託製作迷情藥|どうも、好きな人に惚れ薬を依頼された魔女です。|10/5
+PSYREN～決戰遊戲～|PSYREN -サイレン-|10/5
+魔法少女育成計畫 restart|魔法少女育成計画restart|10/5
+冷淡的佐藤同學只對我撒嬌|塩対応の佐藤さんが俺にだけ甘い|10/6
+亂世千金倪亞・利斯頓 轉生為嬌弱千金的弒神武人華麗無雙錄|凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録|10/6
+Battle Spirits [Re] 絕界之空|Battle Spirits [Re] 絶界の空|10/6
+超巡！超條前輩|超巡！超条先輩|10/6
+被放逐的作弊賦予魔術師享受隨心所欲的第二人生。|追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。|10/6
+偵探已經，死了。 第二季|探偵はもう、死んでいる。Season2|10/7
+佐佐木與文鳥小嗶 第二季|佐々木とピーちゃん Season2|10/7
+世界最強的魔女，就此開始|世界最強の魔女、始めました|10/7
+魔法騎士雷阿斯|魔法騎士レイアース|10/7
+獸王武神丹帝拜恩|獣王武神ダンデヴァイン|10/7
+重生者的魔法一定要特別 第二季|帰還者の魔法は特別です 第2期|10/7
+鐵道行！meet with 鐵道娘|てつりょー！meet with 鉄道むすめ|10/8
+暗部共生少女|とある暗部の少女共棲|10/8
+冰劍的魔術師將要統一世界 第二季|冰剣の魔術師が世界を統べるⅡ|10/8
+Duel Masters LOST～斷罪的少年～ 第4章|Duel Masters LOST ～断罪の少年～ 第4章|10/9
+螢火蟲的出嫁|ホタルの嫁入り|10/9
+朱色假面|朱色の仮面|10/10
+恐怖收集者|恐怖コレクター|10/10
+夜櫻家大作戰 第二季 Part 2|夜桜さんちの大作戦 第2期 第2クール|10/11
+鑽石王牌 act2 第二季 Part 2|ダイヤのA actⅡ -Second Season- 第2クール|10/11
+七龍珠超：比魯斯|ドラゴンボール超 ビルス|10/11
+和沒有信徒的女神大人一起攻略異世界|信者ゼロの女神サマと始める異世界攻略|10/11
+彈珠汽水瓶裡的千歲同學 Part 2|千歳くんはラムネ瓶のなか 第2クール|10/13
+DARK MACHINE THE ANIMATION|DARK MACHINE THE ANIMATION|10/13
+Dreamland|dreamland|10/17
+電馭叛客：邊緣行者 2|サイバーパンク: エッジランナーズ2|10/20
+我的幸福婚約 特別篇|わたしの幸せな結婚 特別篇|10/25
+愚者之夜|フールナイト|11/26
+Demons' Crest|デモンズ・クレスト|秋季`
+};
+/* ===== 程式 ===== */
+const Q=[["1","冬番","w"],["4","春番","p"],["7","夏番","s"],["10","秋番","a"]];
+const $=i=>document.getElementById(i), KEY="anime2026";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const all=[];
+for(const [m,name,c] of Q) for(const l of DATA[m].split("\n")){
+  if(!l.trim())continue;
+  const [zh,jp,d]=l.split("|");all.push({m,name,c,zh,jp,d,id:m+"|"+jp});
+}
+let seen=new Set(),cur="1";
+try{seen=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){$("warn").hidden=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){$("warn").hidden=false}};
+const picked=m=>all.filter(a=>seen.has(a.id)&&(!m||a.m===m));
+const norm=s=>s.normalize("NFKC").toLowerCase().replace(/\s/g,"");
+function counts(){
+  $("n").textContent=picked().length;
+  for(const [m] of Q)$("c"+m).textContent=picked(m).length+" / "+all.filter(a=>a.m===m).length;
+}
+for(const [m,name,c] of Q){
+  const b=el("button","q "+c),n=el("b","",m);n.append(el("small","","月"));
+  const s=el("span","",name+" "),k=el("em");k.id="c"+m;k.style.fontStyle="normal";s.append(k);
+  b.append(n,s);b.dataset.m=m;b.onclick=()=>{cur=m;$("find").value="";draw()};$("year").append(b);
+}
+function draw(){
+  const q=norm($("find").value),only=$("only").checked,L=$("list");L.textContent="";
+  for(const b of $("year").children)b.setAttribute("aria-pressed",!q&&b.dataset.m===cur);
+  let shown=0;
+  for(const [m,name,c] of Q){
+    if(!q&&m!==cur)continue;
+    const xs=all.filter(a=>a.m===m&&(!q||norm(a.zh+a.jp).includes(q))&&(!only||seen.has(a.id)));
+    if(!xs.length)continue;shown+=xs.length;
+    const sec=el("section",c);sec.append(el("h2","",m+"月 "+name));
+    let last=null,set;
+    for(const a of xs){
+      if(a.d!==last){
+        last=a.d;const day=el("div","day"),h=el("h3","",a.d),p=a.d.split("/").map(Number);
+        if(p.length===2){const y=m==="1"&&p[0]===12?2025:2026;
+          h.append(el("small","",(y===2025?"2025 ":"")+"星期"+"日一二三四五六"[new Date(y,p[0]-1,p[1]).getDay()]))}
+        else if(a.d==="跨季")h.append(el("small","","2025 開播"));
+        set=el("div","set");day.append(h,set);sec.append(day);
+      }
+      const l=el("label","it"),i=el("input"),d=el("div","",a.zh);i.type="checkbox";i.checked=seen.has(a.id);
+      i.onchange=()=>{i.checked?seen.add(a.id):seen.delete(a.id);save();counts()};
+      if(a.jp!==a.zh){const j=el("small","",a.jp);j.lang="ja";d.append(j)}
+      l.append(i,d);set.append(l);
+    }
+    L.append(sec);
+  }
+  if(!shown)L.append(el("p","none",q?"搵唔到，試下用日文名或者短啲嘅字。":"呢一季仲未剔到任何動畫。"));
+  counts();
+}
+$("find").oninput=draw;$("only").onchange=draw;
+function view(res){
+  $("pick").hidden=res;$("result").hidden=!res;$("sub").hidden=res;
+  $("title").textContent=res?"我嘅 2026 動畫":"2026 動畫總表";
+  $("go").textContent=res?"返去再剔":"生成我嘅表";
+  res?table():draw();scrollTo(0,0);$("title").focus({preventScroll:true});
+}
+$("go").onclick=()=>view($("result").hidden);
+function table(){
+  const R=$("result"),xs=picked();R.textContent="";
+  if(!xs.length){R.append(el("p","none","你仲未剔任何動畫，返去剔咗先啦。"));return}
+  R.append(el("div","big",xs.length+" 套"),el("p","",Q.map(([m,n])=>n+" "+picked(m).length).join("　")));
+  const acts=el("div","acts"),btn=(t,f)=>{const b=el("button","btn",t);b.onclick=()=>f(b);acts.append(b)};
+  btn("複製文字",async b=>{
+    const t="我 2026 年睇咗 "+xs.length+" 套動畫\n"+Q.filter(([m])=>picked(m).length).map(([m,n])=>"\n【"+m+"月 "+n+"】"+picked(m).length+" 套\n"+picked(m).map(a=>"・"+a.zh).join("\n")).join("\n");
+    let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){
+      const a=el("textarea");a.value=t;document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}
+    b.textContent=ok?"複製咗":"複製唔到";setTimeout(()=>b.textContent="複製文字",1800)});
+  btn("下載 CSV",()=>{
+    const f=v=>'"'+v.replace(/"/g,'""')+'"',a=el("a");
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+[["季度","中文名","日文名","首播"],...xs.map(a=>[a.m+"月 "+a.name,a.zh,a.jp,a.d])].map(r=>r.map(f).join(",")).join("\r\n")],{type:"text/csv"}));
+    a.download="my-anime-2026.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+  let armed=false;
+  btn("清除所有剔",b=>{if(!armed){armed=true;b.textContent="確定清除？再撳一次";setTimeout(()=>{armed=false;b.textContent="清除所有剔"},4000);return}
+    seen.clear();save();counts();table()});
+  R.append(acts);
+  const T=el("table"),H=el("thead"),hr=el("tr");
+  for(const [t,c] of [["#"],["動畫"],["日文名","jp"],["首播"]]){const h=el("th",c,t);h.scope="col";hr.append(h)}
+  H.append(hr);T.append(H);let i=0;
+  for(const [m,n,c] of Q){
+    const ys=picked(m);if(!ys.length)continue;
+    const B=el("tbody",c),r=el("tr"),h=el("th","",m+"月 "+n+"（"+ys.length+" 套）");h.colSpan=4;r.append(h);B.append(r);
+    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(a.jp!==a.zh)z.append(el("small","",a.jp));
+      r.append(el("td","",++i),z,el("td","jp",a.jp),el("td","",a.d));B.append(r)}
+    T.append(B);
+  }
+  R.append(T);
+}
+draw();
+</script>
+</body>
+</html>
