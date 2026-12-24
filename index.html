@@ -39,6 +39,19 @@ h2{font-size:22px;margin:24px 0 8px;color:var(--c)}
 .it div{min-width:0;overflow-wrap:anywhere}
 .it small{display:block;color:var(--dim);font-size:13px;line-height:1.4}
 .it:has(:checked){border-color:var(--c);box-shadow:inset 4px 0 var(--c)}
+.it{padding:0;cursor:auto}
+.it label{display:flex;gap:10px;flex:1;min-width:0;padding:9px 12px;cursor:pointer}
+.info{flex:none;align-self:stretch;min-width:52px;padding:0 10px;border:0;border-left:1px solid var(--line);background:none;color:var(--c);font-size:14px;font-weight:700}
+.info:hover{background:var(--c);color:var(--on)}
+td .info{border:0;min-height:32px;min-width:0;padding:0 8px;margin-left:4px;border-radius:4px}
+#tip{position:fixed;z-index:5;width:380px;max-height:min(520px,calc(100vh - 16px));overflow:hidden;padding:14px 16px;background:var(--card);border:1px solid var(--c);border-radius:4px;box-shadow:0 8px 28px #0005;pointer-events:none;font-size:14px}
+#tip p,#intro p{color:var(--ink);margin-top:10px}#tip p:first-child{margin-top:0}
+#intro{width:min(620px,calc(100vw - 28px));max-height:calc(100dvh - 40px);padding:0;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:4px;background:var(--card);color:var(--ink);overflow:auto}
+#intro::backdrop{background:#000a}
+#intro>div{padding:20px 22px}
+#intro h2{margin:0;font-size:24px;line-height:1.3;color:var(--ink)}
+#intro .meta{color:var(--dim);font-size:14px;margin-top:4px}
+#intro .btn{margin-top:20px}
 .none{padding:32px 0}
 #bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
 #bar>div{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -74,11 +87,14 @@ td small{display:none;color:var(--dim)}
  <div class="tools">
   <input id="find" type="search" placeholder="搵動畫（四季一齊搵）" aria-label="搵動畫，中文或者日文">
   <label><input id="only" type="checkbox"> 淨係睇已剔</label>
+  <label><input id="has" type="checkbox"> 有介紹</label>
  </div>
  <div id="list"></div>
 </div>
 <div id="result" hidden></div>
 </main>
+<div id="tip" aria-hidden="true" hidden></div>
+<dialog id="intro" aria-labelledby="ih"><div id="ibody"></div></dialog>
 <div id="bar"><div><span>睇咗 <strong id="n" aria-live="polite">0</strong> 套</span><button class="btn go" id="go">生成我嘅表</button></div></div>
 <script>
 /* ===== 動畫資料 =====
@@ -354,6 +370,32 @@ Dreamland|dreamland|10/17
 愚者之夜|フールナイト|11/26
 Demons' Crest|デモンズ・クレスト|秋季`
 };
+/* ===== 動畫介紹 =====
+   用日文名對應返上面嗰套。想加介紹，照抄一段，改名同內文；空一行就係分段。 */
+const INTRO = {
+"どうも、好きな人に惚れ薬を依頼された魔女です。": `
+最近追緊一套戀愛番，《どうも、好きな人に惚れ薬を依頼された魔女です。》
+
+身為魔女一族，佢一出世就俾世界嫌棄、唾棄，一直背住人類嘅誤解。但其實佢都係人，只係一個可人嘅少女，都係呢個世界嘅一小部份。佢早就學識收埋自己對人嘅期望，靜靜哋、渺小咁活落去。
+
+是命運？還是世界的憐憫？佢嘅心上人竟然親自搵上門，但原來係嚟請佢調一瓶迷情藥。嗰份一直收埋喺心底嘅期望，就咁泛起漣漪。佢愈嚟愈期待，但又愈嚟愈克制……
+
+畫風細膩，作畫精美，絕對算得上係上乘之作。冇驚天動地嘅戰鬥，冇一擊必殺嘅魔法，故事背景都簡單到不得了。但正正係呢種慢慢嚟嘅節奏，先襯托到嗰種若即若離、欲拒還迎嘅曖昧氣氛。
+
+一句「我配不上你」，一句「就是你」，好簡單，但深刻到入心。
+`,
+"凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録": `
+今日想同大家介紹一套我最近睇到停唔到手嘅卡通：《凶亂令嬢 ニア・リストン》。我暫時睇咗頭八集，用一句講晒就係：反差感爆燈。
+
+香港人一定記得周星馳《功夫》入面嘅火雲邪神，嗰個終極殺人王。喺我哋幾個朋友之間，呢套卡通早就有個共識：佢就係「可愛版火雲邪神」。
+
+故事講一個武功登峰造極、連神都殺得嘅武人，老死之後，個靈魂竟然被放咗入一個體弱多病嘅貴族小女孩身上。佢外表天真無邪、純品可愛，但入面裝住嘅係一個天下無敵嘅靈魂，仲日日盼望可以搵到一個殺得死佢嘅對手，同佢打一場。呢種反差，真係好過癮。
+
+節奏方面好明快，完全唔拖泥帶水。打鬥場面亦都做得幾有睇頭，以佢嘅製作預算嚟講，呢個效果我覺得絕對唔算差。對白仲幾抵死、幾可愛，成日有啲位令你忍唔住笑出嚟。
+
+如果你鍾意睇反差萌，又鍾意睇主角一路碾壓全場，呢套絕對值得你追。
+`
+};
 /* ===== 程式 ===== */
 const Q=[["1","冬番","w"],["4","春番","p"],["7","夏番","s"],["10","秋番","a"]];
 const $=i=>document.getElementById(i), KEY="anime2026";
@@ -375,15 +417,39 @@ function counts(){
 for(const [m,name,c] of Q){
   const b=el("button","q "+c),n=el("b","",m);n.append(el("small","","月"));
   const s=el("span","",name+" "),k=el("em");k.id="c"+m;k.style.fontStyle="normal";s.append(k);
-  b.append(n,s);b.dataset.m=m;b.onclick=()=>{cur=m;$("find").value="";draw()};$("year").append(b);
+  b.append(n,s);b.dataset.m=m;b.onclick=()=>{cur=m;$("find").value="";$("has").checked=false;draw()};$("year").append(b);
 }
+/* 介紹：電腦擺隻 mouse 上去有預覽，撳「介紹」睇全文（手機都得） */
+const paras=a=>INTRO[a.jp].trim().split(/\n\s*\n/).map(s=>el("p","",s.trim()));
+let timer;
+const hideTip=()=>{clearTimeout(timer);$("tip").hidden=true};
+function openIntro(a){
+  hideTip();const B=$("ibody"),h=el("h2","",a.zh),x=el("button","btn","閂咗佢");h.id="ih";
+  x.onclick=()=>$("intro").close();
+  B.replaceChildren(h,el("div","meta",a.jp+"　"+a.m+"月 "+a.name),...paras(a),x);
+  $("intro").className=a.c;$("intro").showModal();$("intro").scrollTop=0;
+}
+$("intro").onclick=e=>{if(e.target===$("intro"))$("intro").close()};
+function infoBtn(a){const b=el("button","info","介紹");b.setAttribute("aria-label","睇介紹："+a.zh);b.onclick=()=>openIntro(a);return b}
+function hover(node,a){
+  if(!matchMedia("(hover:hover)").matches)return;
+  node.onmouseenter=()=>{clearTimeout(timer);timer=setTimeout(()=>{
+    const T=$("tip"),r=node.getBoundingClientRect();T.className=a.c;T.replaceChildren(...paras(a));T.hidden=false;
+    const w=T.offsetWidth,h=T.offsetHeight;
+    let x=r.right+8;if(x+w>innerWidth-8)x=r.left-w-8;
+    let y=r.top;if(x<8){x=Math.max(8,Math.min(r.left,innerWidth-w-8));y=r.bottom+8}
+    T.style.left=x+"px";T.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+"px"},300)};
+  node.onmouseleave=hideTip;
+}
+addEventListener("scroll",hideTip,{passive:true});
 function draw(){
-  const q=norm($("find").value),only=$("only").checked,L=$("list");L.textContent="";
-  for(const b of $("year").children)b.setAttribute("aria-pressed",!q&&b.dataset.m===cur);
+  hideTip();
+  const q=norm($("find").value),only=$("only").checked,has=$("has").checked,L=$("list");L.textContent="";
+  for(const b of $("year").children)b.setAttribute("aria-pressed",!q&&!has&&b.dataset.m===cur);
   let shown=0;
   for(const [m,name,c] of Q){
-    if(!q&&m!==cur)continue;
-    const xs=all.filter(a=>a.m===m&&(!q||norm(a.zh+a.jp).includes(q))&&(!only||seen.has(a.id)));
+    if(!q&&!has&&m!==cur)continue;
+    const xs=all.filter(a=>a.m===m&&(!q||norm(a.zh+a.jp).includes(q))&&(!only||seen.has(a.id))&&(!has||INTRO[a.jp]));
     if(!xs.length)continue;shown+=xs.length;
     const sec=el("section",c);sec.append(el("h2","",m+"月 "+name));
     let last=null,set;
@@ -395,18 +461,19 @@ function draw(){
         else if(a.d==="跨季")h.append(el("small","","2025 開播"));
         set=el("div","set");day.append(h,set);sec.append(day);
       }
-      const l=el("label","it"),i=el("input"),d=el("div","",a.zh);i.type="checkbox";i.checked=seen.has(a.id);
+      const w=el("div","it"),l=el("label"),i=el("input"),d=el("div","",a.zh);i.type="checkbox";i.checked=seen.has(a.id);
       i.onchange=()=>{i.checked?seen.add(a.id):seen.delete(a.id);save();counts()};
       if(a.jp!==a.zh){const j=el("small","",a.jp);j.lang="ja";d.append(j)}
-      l.append(i,d);set.append(l);
+      l.append(i,d);w.append(l);if(INTRO[a.jp]){w.append(infoBtn(a));hover(w,a)}set.append(w);
     }
     L.append(sec);
   }
-  if(!shown)L.append(el("p","none",q?"搵唔到，試下用日文名或者短啲嘅字。":"呢一季仲未剔到任何動畫。"));
+  if(!shown)L.append(el("p","none",q?"搵唔到，試下用日文名或者短啲嘅字。":has?"冇符合嘅介紹。":"呢一季仲未剔到任何動畫。"));
   counts();
 }
-$("find").oninput=draw;$("only").onchange=draw;
+$("find").oninput=draw;$("only").onchange=$("has").onchange=draw;
 function view(res){
+  hideTip();
   $("pick").hidden=res;$("result").hidden=!res;$("sub").hidden=res;
   $("title").textContent=res?"我嘅 2026 動畫":"2026 動畫總表";
   $("go").textContent=res?"返去再剔":"生成我嘅表";
@@ -437,7 +504,7 @@ function table(){
   for(const [m,n,c] of Q){
     const ys=picked(m);if(!ys.length)continue;
     const B=el("tbody",c),r=el("tr"),h=el("th","",m+"月 "+n+"（"+ys.length+" 套）");h.colSpan=4;r.append(h);B.append(r);
-    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(a.jp!==a.zh)z.append(el("small","",a.jp));
+    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(INTRO[a.jp])z.append(infoBtn(a));if(a.jp!==a.zh)z.append(el("small","",a.jp));
       r.append(el("td","",++i),z,el("td","jp",a.jp),el("td","",a.d));B.append(r)}
     T.append(B);
   }
