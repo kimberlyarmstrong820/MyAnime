@@ -52,6 +52,13 @@ td .info{border:0;min-height:32px;min-width:0;padding:0 8px;margin-left:4px;bord
 #intro h2{margin:0;font-size:24px;line-height:1.3;color:var(--ink)}
 #intro .meta{color:var(--dim);font-size:14px;margin-top:4px}
 #intro .btn{margin-top:20px}
+.it{flex-wrap:wrap}
+.it label{flex:1 1 0}
+.seq{flex:1 0 100%;display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-top:1px solid var(--line);color:var(--c);font-size:14px;font-weight:700;text-decoration:none}
+.seq:hover{background:var(--c);color:var(--on)}
+.seq span:last-child{white-space:nowrap}
+td .seq{border:0;padding:4px 0;justify-content:flex-start}td .seq:hover{background:none;color:var(--c);text-decoration:underline}
+#note{font-size:14px}
 .none{padding:32px 0}
 #bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
 #bar>div{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -88,7 +95,9 @@ td small{display:none;color:var(--dim)}
   <input id="find" type="search" placeholder="搵動畫（四季一齊搵）" aria-label="搵動畫，中文或者日文">
   <label><input id="only" type="checkbox"> 淨係睇已剔</label>
   <label><input id="has" type="checkbox"> 有介紹</label>
+  <label><input id="sq" type="checkbox"> 有續集</label>
  </div>
+ <p id="note"></p>
  <div id="list"></div>
 </div>
 <div id="result" hidden></div>
@@ -396,6 +405,68 @@ const INTRO = {
 如果你鍾意睇反差萌，又鍾意睇主角一路碾壓全場，呢套絕對值得你追。
 `
 };
+/* ===== 續集消息 =====
+   每行一套：日文名|消息|官方 X 帳號（留空就會去 X 搜尋） */
+const SEQ_DATE="2026年12月27日";
+const SEQ=Object.fromEntries(`アンデッドアンラック ウィンター編|第二季 製作決定|undeadunluck_an
+勇者パーティを追い出された器用貧乏|第二季 製作決定|kiyou_bimbou
+勇者刑に処す 懲罰勇者9004隊刑務記録|第二季 製作決定|yushakei_PJ
+Fate/strange Fake|新系列 製作決定|Fate_SF_Anime
+多聞くん今どっち！？|第二季 製作決定|Tamon_anime
+花ざかりの君たちへ|第二季 2026年7月已播|hanakimi_anime
+MFゴースト 3rd Season|最終季 製作決定|mfg_anime
+ゴールデンカムイ 最終章|暴走列車篇 2027年3月上映|kamuy_anime
+勇者パーティにかわいい子がいたので、告白してみた。|第二季 製作決定|yuukawa_anime
+真夜中ハートチューン|第二季 2027年|anime_mayochu
+死亡遊戯で飯を食う。|續篇 製作決定|shibouyugi_
+魔都精兵のスレイブ2|第三季 製作決定|mabotai_kohobu
+呪術廻戦 第3期 死滅回游 前編|死滅迴游 後篇 預定2027年10月|animejujutsu
+ヘルモード ～やり込み好きのゲーマーは廃設定の異世界で無双する～|第三季 製作決定|hellmode_anime
+正反対な君と僕|第二季 2026年7月已播|seihantai_x
+葬送のフリーレン 第2期|第三季 2027年10月|Anime_Frieren
+メダリスト 第2期|劇場版 2027年2月19日|medalist_PR
+【推しの子】第3期|第四季（最終季） 製作決定|anime_oshinoko
+異世界でチート能力を手にした俺は、現実世界をも無双する TVSP|第二季 2027年1月12日|
+ドロヘドロ Season2|第三季 製作決定|dorohedoro_PR
+ようこそ実力至上主義の教室へ 4th Season 2年生編1学期|第五季 2027年|youkosozitsu
+Dr.STONE SCIENCE FUTURE 第3クール|新篇 TERRAFORMING|STONE_anime_off
+氷の城壁|第二季 2026年10月已播|korinojoheki_pr
+転生したらスライムだった件 第4期|第四季 Part 3 2027年7月|ten_sura_anime
+スノウボールアース|第二季 製作決定|snowballearth_o
+黄泉のツガイ|第二季 製作決定|tsugai_official
+あかね噺|第二季 2027年1月9日|akanebanashi_PR
+本好きの下剋上 領主の養女|新篇 貴族院篇|anime_booklove
+カナン様はあくまでチョロい|第二季 2027年|Kanan_Choroi
+とんがり帽子のアトリエ|第二季 製作決定|tongari_anime
+日本三國|續篇 製作決定|sangoku_PR
+LIAR GAME|第二季 製作決定|liargame_anime
+マリッジトキシン|第二季 2027年1月5日|marritoxi_PR
+Re:ゼロから始める異世界生活 4th season 喪失編|第五季 製作決定|Rezero_official
+彼女、お借りします 第5期|第六季 製作決定|kanokari_anime
+キルアオ|第二季 製作決定|KILLBLUE_PR
+北斗の拳 -FIST OF THE NORTH STAR-|Part 2 2027年|
+杖と剣のウィストリア 第2期|第三季 製作決定|wistoria_pr
+これ描いて死ね|第二季 製作決定|korekaite_shine
+ヘルモード ～やり込み好きのゲーマーは廃設定の異世界で無双する～ 2nd Season|第三季 製作決定|hellmode_anime
+猫と竜|第二季 2027年1月9日|NekoRyuu_PR
+ぐらんぶる Season 3|第四季 製作決定|gb_anime
+手札が多めのビクトリア|第二季 製作決定|tefudavictoria
+片田舎のおっさん、剣聖になるⅡ|第三季 製作決定|ossan_kensei
+サンダー3|第二季 製作決定|thunder3_pyon
+ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～|Part 2 2027年1月10日|futsutsuka_PR
+無職転生Ⅲ ～異世界行ったら本気だす～|第三季 Part 2 2027年|mushokutensei_A
+Re:ゼロから始める異世界生活 4th season 奪還編|第五季 製作決定|Rezero_official
+転生したら剣でしたⅡ|第三季 製作決定|tenken_official
+薬屋のひとりごと 第3期|第三季 Part 2 2027年4月|kusuriya_PR
+転生した大聖女は、聖女であることをひた隠す|第二季 製作決定|daiseijo_anime
+ブラッククローバー 2nd Season|最終季 製作決定|bclover_PR
+アオアシ Season2|第二季 Part 2 2027年4月|aoashi_pr
+TANK CHAIR-戦車椅子-|第二季 2027年|anime_tankchair
+追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。|續篇 製作決定|chi_fuyo
+帰還者の魔法は特別です 第2期|第三季 製作決定|returners_magic
+Duel Masters LOST ～断罪の少年～ 第4章|新篇 失楽の訣闘|
+ホタルの嫁入り|第二季 2027年|hotaru_anime_pr
+ドラゴンボール超 ビルス|新篇 銀河巡邏隊|DB_anime_info`.split("\n").map(l=>{const [k,...v]=l.split("|");return [k,v]}));
 /* ===== 程式 ===== */
 const Q=[["1","冬番","w"],["4","春番","p"],["7","夏番","s"],["10","秋番","a"]];
 const $=i=>document.getElementById(i), KEY="anime2026";
@@ -406,7 +477,7 @@ for(const [m,name,c] of Q) for(const l of DATA[m].split("\n")){
   const [zh,jp,d]=l.split("|");all.push({m,name,c,zh,jp,d,id:m+"|"+jp});
 }
 let seen=new Set(),cur="1";
-try{seen=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){$("warn").hidden=false}
+try{seen=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));localStorage.setItem(KEY+"-test","1")}catch(e){$("warn").hidden=false}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){$("warn").hidden=false}};
 const picked=m=>all.filter(a=>seen.has(a.id)&&(!m||a.m===m));
 const norm=s=>s.normalize("NFKC").toLowerCase().replace(/\s/g,"");
@@ -417,7 +488,7 @@ function counts(){
 for(const [m,name,c] of Q){
   const b=el("button","q "+c),n=el("b","",m);n.append(el("small","","月"));
   const s=el("span","",name+" "),k=el("em");k.id="c"+m;k.style.fontStyle="normal";s.append(k);
-  b.append(n,s);b.dataset.m=m;b.onclick=()=>{cur=m;$("find").value="";$("has").checked=false;draw()};$("year").append(b);
+  b.append(n,s);b.dataset.m=m;b.onclick=()=>{cur=m;$("find").value="";$("has").checked=$("sq").checked=false;draw()};$("year").append(b);
 }
 /* 介紹：電腦擺隻 mouse 上去有預覽，撳「介紹」睇全文（手機都得） */
 const paras=a=>INTRO[a.jp].trim().split(/\n\s*\n/).map(s=>el("p","",s.trim()));
@@ -431,6 +502,10 @@ function openIntro(a){
 }
 $("intro").onclick=e=>{if(e.target===$("intro"))$("intro").close()};
 function infoBtn(a){const b=el("button","info","介紹");b.setAttribute("aria-label","睇介紹："+a.zh);b.onclick=()=>openIntro(a);return b}
+function seqLink(a){
+  const [msg,h]=SEQ[a.jp],l=el("a","seq");l.target="_blank";l.rel="noopener noreferrer";
+  l.href=h?"https://x.com/"+h:"https://x.com/search?q="+encodeURIComponent(a.jp.replace(/ (TVSP|第4章)$/,"")+" 公式");
+  l.append(el("span","","續集："+msg),el("span","",h?"官方 X ↗":"X 搜尋 ↗"));return l}
 function hover(node,a){
   if(!matchMedia("(hover:hover)").matches)return;
   node.onmouseenter=()=>{clearTimeout(timer);timer=setTimeout(()=>{
@@ -444,12 +519,12 @@ function hover(node,a){
 addEventListener("scroll",hideTip,{passive:true});
 function draw(){
   hideTip();
-  const q=norm($("find").value),only=$("only").checked,has=$("has").checked,L=$("list");L.textContent="";
-  for(const b of $("year").children)b.setAttribute("aria-pressed",!q&&!has&&b.dataset.m===cur);
+  const q=norm($("find").value),only=$("only").checked,has=$("has").checked,sq=$("sq").checked,wide=q||has||sq,L=$("list");L.textContent="";
+  for(const b of $("year").children)b.setAttribute("aria-pressed",!wide&&b.dataset.m===cur);
   let shown=0;
   for(const [m,name,c] of Q){
-    if(!q&&!has&&m!==cur)continue;
-    const xs=all.filter(a=>a.m===m&&(!q||norm(a.zh+a.jp).includes(q))&&(!only||seen.has(a.id))&&(!has||INTRO[a.jp]));
+    if(!wide&&m!==cur)continue;
+    const xs=all.filter(a=>a.m===m&&(!q||norm(a.zh+a.jp).includes(q))&&(!only||seen.has(a.id))&&(!has||INTRO[a.jp])&&(!sq||SEQ[a.jp]));
     if(!xs.length)continue;shown+=xs.length;
     const sec=el("section",c);sec.append(el("h2","",m+"月 "+name));
     let last=null,set;
@@ -464,14 +539,15 @@ function draw(){
       const w=el("div","it"),l=el("label"),i=el("input"),d=el("div","",a.zh);i.type="checkbox";i.checked=seen.has(a.id);
       i.onchange=()=>{i.checked?seen.add(a.id):seen.delete(a.id);save();counts()};
       if(a.jp!==a.zh){const j=el("small","",a.jp);j.lang="ja";d.append(j)}
-      l.append(i,d);w.append(l);if(INTRO[a.jp]){w.append(infoBtn(a));hover(w,a)}set.append(w);
+      l.append(i,d);w.append(l);if(INTRO[a.jp]){w.append(infoBtn(a));hover(w,a)}if(SEQ[a.jp])w.append(seqLink(a));set.append(w);
     }
     L.append(sec);
   }
-  if(!shown)L.append(el("p","none",q?"搵唔到，試下用日文名或者短啲嘅字。":has?"冇符合嘅介紹。":"呢一季仲未剔到任何動畫。"));
+  if(!shown)L.append(el("p","none",q?"搵唔到，試下用日文名或者短啲嘅字。":has||sq?"冇符合嘅動畫。":"呢一季仲未剔到任何動畫。"));
   counts();
 }
-$("find").oninput=draw;$("only").onchange=$("has").onchange=draw;
+$("find").oninput=draw;$("only").onchange=$("has").onchange=$("sq").onchange=draw;
+$("note").textContent="續集消息查到 "+SEQ_DATE+"，最新以官方 X 為準。";
 function view(res){
   hideTip();
   $("pick").hidden=res;$("result").hidden=!res;$("sub").hidden=res;
@@ -504,7 +580,7 @@ function table(){
   for(const [m,n,c] of Q){
     const ys=picked(m);if(!ys.length)continue;
     const B=el("tbody",c),r=el("tr"),h=el("th","",m+"月 "+n+"（"+ys.length+" 套）");h.colSpan=4;r.append(h);B.append(r);
-    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(INTRO[a.jp])z.append(infoBtn(a));if(a.jp!==a.zh)z.append(el("small","",a.jp));
+    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(INTRO[a.jp])z.append(infoBtn(a));if(a.jp!==a.zh)z.append(el("small","",a.jp));if(SEQ[a.jp])z.append(seqLink(a));
       r.append(el("td","",++i),z,el("td","jp",a.jp),el("td","",a.d));B.append(r)}
     T.append(B);
   }
