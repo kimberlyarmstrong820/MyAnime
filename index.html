@@ -17,6 +17,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--c,var(--w));outline-offset:2px}
 .w{--c:var(--w)}.p{--c:var(--p)}.s{--c:var(--s)}.a{--c:var(--a)}
+nav{display:flex;gap:6px;margin-bottom:14px}nav a{padding:7px 18px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}nav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* 全年月曆：十二格，得四格有番 */
 #year{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
 .q{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:4px;padding:12px 14px;text-align:left;min-width:0}
@@ -79,11 +80,12 @@ td small{display:none;color:var(--dim)}
  .day{grid-template-columns:54px 1fr}.day h3{font-size:16px}
  .jp{display:none}td small{display:block}th,td{padding:8px}
 }
-@media print{#bar,.acts{display:none}body{background:#fff;padding:0}}
+@media print{nav,#bar,.acts{display:none}body{background:#fff;padding:0}}
 </style>
 </head>
 <body>
 <header>
+<nav aria-label="年份"><a href="index.html" aria-current="page">2026</a><a href="2027.html">2027</a></nav>
 <h1 id="title" tabindex="-1">2026 動畫總表</h1>
 <p id="sub">剔低你今年睇過嘅動畫，再生成你嘅清單。</p>
 <p id="warn" hidden>呢個瀏覽器儲存唔到記錄，閂咗頁面啲剔會冇咗。</p>
@@ -452,7 +454,7 @@ Re:ゼロから始める異世界生活 4th season 喪失編|第五季 製作決
 ぐらんぶる Season 3|第四季 製作決定|gb_anime
 手札が多めのビクトリア|第二季 製作決定|tefudavictoria
 片田舎のおっさん、剣聖になるⅡ|第三季 製作決定|ossan_kensei
-サンダー3|第二季 製作決定|thunder3_pyon
+サンダー3|第二季 2027年|thunder3_pyon
 ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～|Part 2 2027年1月10日|futsutsuka_PR
 無職転生Ⅲ ～異世界行ったら本気だす～|第三季 Part 2 2027年|mushokutensei_A
 Re:ゼロから始める異世界生活 4th season 奪還編|第五季 製作決定|Rezero_official
@@ -466,6 +468,10 @@ TANK CHAIR-戦車椅子-|第二季 2027年|anime_tankchair
 帰還者の魔法は特別です 第2期|第三季 製作決定|returners_magic
 Duel Masters LOST ～断罪の少年～ 第4章|新篇 失楽の訣闘|
 ホタルの嫁入り|第二季 2027年|hotaru_anime_pr
+スティール・ボール・ラン ジョジョの奇妙な冒険 2nd & 3rd STAGE|4th–6th STAGE 2027年6月25日|anime_jojo
+桃源暗鬼 ～日光・華厳の滝編～|Part 2 2027年4月|tougenanki_anm
+ロメリア戦記|Part 2 2027年4月|romelia_senki
+朱色の仮面|Part 2 2027年4月|vermilion_PR
 ドラゴンボール超 ビルス|新篇 銀河巡邏隊|DB_anime_info`.split("\n").map(l=>{const [k,...v]=l.split("|");return [k,v]}));
 /* ===== 程式 ===== */
 const Q=[["1","冬番","w"],["4","春番","p"],["7","夏番","s"],["10","秋番","a"]];

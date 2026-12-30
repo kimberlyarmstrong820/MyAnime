@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 動畫總表</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#17202e;--dim:#5a6678;--line:#cfd6df;--w:#1f5fa8;--p:#b8336a;--s:#1d7a4f;--a:#b04a12;--u:#5b5470;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10151d;--card:#1a212c;--ink:#e8edf4;--dim:#9ba8ba;--line:#323d4d;--w:#7fb4f0;--p:#f08db3;--s:#74cf9f;--a:#f2a06b;--u:#b9b0d6;--on:#10151d;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PingFang HK","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;padding-bottom:96px}
+main,header{max-width:1120px;margin:auto;padding:0 20px}
+header{padding-top:32px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 4px;font-weight:800}
+p{margin:0;color:var(--dim)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--c,var(--w));outline-offset:2px}
+.w{--c:var(--w)}.p{--c:var(--p)}.s{--c:var(--s)}.a{--c:var(--a)}.u{--c:var(--u)}
+nav{display:flex;gap:6px;margin-bottom:14px}nav a{padding:7px 18px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}nav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* 全年月曆：十二格，得四格有番 */
+#year{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:24px 0}
+.q{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:4px;padding:12px 14px;text-align:left;min-width:0}
+.q b{font-size:34px;line-height:1;color:var(--c);font-weight:800}
+.q b small{font-size:16px;margin-left:2px}
+.q span{display:block;font-size:14px;color:var(--dim);margin-top:6px;font-variant-numeric:tabular-nums}
+.q[aria-pressed=true]{background:var(--c);border-color:var(--c)}
+.q[aria-pressed=true] *{color:var(--on)}
+.tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+#find{flex:1 1 240px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.tools label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+h2{font-size:22px;margin:24px 0 8px;color:var(--c)}
+.day{display:grid;grid-template-columns:76px 1fr;border-top:1px solid var(--line);padding:10px 0}
+.day h3{margin:10px 0 0;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.day h3 small{display:block;font-size:13px;font-weight:400;color:var(--dim)}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px}
+.it{display:flex;gap:10px;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px;cursor:pointer;min-width:0}
+.it:hover{border-color:var(--c)}
+.it input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--c)}
+.it div{min-width:0;overflow-wrap:anywhere}
+.it small{display:block;color:var(--dim);font-size:13px;line-height:1.4}
+.it:has(:checked){border-color:var(--c);box-shadow:inset 4px 0 var(--c)}
+.it{padding:0;cursor:auto}
+.it label{display:flex;gap:10px;flex:1;min-width:0;padding:9px 12px;cursor:pointer}
+.info{flex:none;align-self:stretch;min-width:52px;padding:0 10px;border:0;border-left:1px solid var(--line);background:none;color:var(--c);font-size:14px;font-weight:700}
+.info:hover{background:var(--c);color:var(--on)}
+td .info{border:0;min-height:32px;min-width:0;padding:0 8px;margin-left:4px;border-radius:4px}
+#tip{position:fixed;z-index:5;width:380px;max-height:min(520px,calc(100vh - 16px));overflow:hidden;padding:14px 16px;background:var(--card);border:1px solid var(--c);border-radius:4px;box-shadow:0 8px 28px #0005;pointer-events:none;font-size:14px}
+#tip p,#intro p{color:var(--ink);margin-top:10px}#tip p:first-child{margin-top:0}
+#intro{width:min(620px,calc(100vw - 28px));max-height:calc(100dvh - 40px);padding:0;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:4px;background:var(--card);color:var(--ink);overflow:auto}
+#intro::backdrop{background:#000a}
+#intro>div{padding:20px 22px}
+#intro h2{margin:0;font-size:24px;line-height:1.3;color:var(--ink)}
+#intro .meta{color:var(--dim);font-size:14px;margin-top:4px}
+#intro .btn{margin-top:20px}
+.it{flex-wrap:wrap}
+.it label{flex:1 1 0}
+.seq{flex:1 0 100%;display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-top:1px solid var(--line);color:var(--c);font-size:14px;font-weight:700;text-decoration:none}
+.seq:hover{background:var(--c);color:var(--on)}
+.seq span:last-child{white-space:nowrap}
+td .seq{border:0;padding:4px 0;justify-content:flex-start}td .seq:hover{background:none;color:var(--c);text-decoration:underline}
+#note{font-size:14px}
+.none{padding:32px 0}
+#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+#bar>div{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#bar strong{font-size:24px;font-variant-numeric:tabular-nums}
+.btn{padding:10px 18px;min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.big{font-size:clamp(48px,10vw,88px);font-weight:800;line-height:1.1;color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td:first-child,td:last-child,th:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--dim)}
+tbody th{color:var(--c);border-top:3px solid var(--c)}
+td small{display:none;color:var(--dim)}
+#warn{color:var(--a);margin-top:8px}
+@media(max-width:640px){
+ main,header{padding-left:14px;padding-right:14px}
+ #year{gap:6px;margin:16px 0}.q{padding:8px 6px}.q b{font-size:22px}.q b small{font-size:13px}.q span{font-size:12px}
+ .day{grid-template-columns:54px 1fr}.day h3{font-size:16px}
+ .jp{display:none}td small{display:block}th,td{padding:8px}
+}
+@media print{nav,#bar,.acts{display:none}body{background:#fff;padding:0}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="年份"><a href="index.html">2026</a><a href="2027.html" aria-current="page">2027</a></nav>
+<h1 id="title" tabindex="-1">2027 動畫總表</h1>
+<p id="sub">剔低你想追嘅動畫，再生成你嘅追番清單。</p>
+<p id="warn" hidden>呢個瀏覽器儲存唔到記錄，閂咗頁面啲剔會冇咗。</p>
+</header>
+<main>
+<div id="pick">
+ <div id="year" role="group" aria-label="揀季度"></div>
+ <div class="tools">
+  <input id="find" type="search" placeholder="搵動畫（全年一齊搵）" aria-label="搵動畫，中文或者日文">
+  <label><input id="only" type="checkbox"> 淨係睇已剔</label>
+  <label hidden><input id="has" type="checkbox"> 有介紹</label>
+  <label><input id="sq" type="checkbox"> 淨係睇續作</label>
+ </div>
+ <p id="note"></p>
+ <div id="list"></div>
+</div>
+<div id="result" hidden></div>
+</main>
+<div id="tip" aria-hidden="true" hidden></div>
+<dialog id="intro" aria-labelledby="ih"><div id="ibody"></div></dialog>
+<div id="bar"><div><span>想追 <strong id="n" aria-live="polite">0</strong> 套</span><button class="btn go" id="go">生成我嘅表</button></div></div>
+<script>
+/* ===== 動畫資料 =====
+   每行一套：中文名|日文名|首播|官方 X 帳號（留空就去 X 搜尋）|新作或續作
+   日期公布咗就將「4月」改做「4/5」咁，再擺返啱嘅次序。改日文名會令嗰套嘅剔重設。 */
+const SEQ_DATE="2026年12月30日";
+const DATA = {
+"1": `迪士尼扭曲仙境：動畫版 莽原之爪篇|ディズニー ツイステッドワンダーランド ザ アニメーション エピソード オブ サバナクロー|12/23||續作
+Spirit circle -魂環-|スピリットサークル|12/27|spiritcircle_pr|新作
+物語系列 外傳季＆怪物季「業物語 火憐・逢我」|〈物語〉シリーズ オフ＆モンスターシーズン 業物語 かれんオウガ|12/31|nisioisin_anime|續作
+轉生為胖惡女後，不知為何被最終BOSS王子大人迷戀|おデブ悪女に転生したら、なぜかラスボス王子様に執着されています|1/1|odebuakujo_pr|新作
+公主騎士的小白臉|姫騎士様のヒモ|1/3|himehimo0410|新作
+入間同學入魔了！ if Episode of 魔手黨|魔入りました！入間くん if Episode of 魔フィア|1/4|bc_irumafia|續作
+啟程的魔王城|すだちの魔王城|1/4|sudachi_anime|新作
+賢者大叔的異世界生活日記|アラフォー賢者の異世界生活日記|1/4|arafokenja|新作
+雜用賦與術師發現自己是最強之前|雑用付与術師が自分の最強に気付くまで|1/4|zatsuyofuyo_pr|新作
+重啟青春就要在異世界|青春のやり直しは異世界で|1/4||新作
+婚姻劇毒 第二季|マリッジトキシン 第2期|1/5|marritoxi_PR|續作
+茉莉花官吏傳|茉莉花官吏伝|1/5|matsurika_info|新作
+至燃×至死 死神與我的異常之戀|メラ×デス 死神と僕の異常な恋|1/5|monst_animation|新作
+新 美味大挑戰|新 美味しんぼ|1/5|oishinbo_ch|新作
+結界師的一輪華|結界師の一輪華|1/6|ichirinka_anime|新作
+黑岩目高不把我的可愛放在眼裡 第二季|黒岩メダカに私の可愛いが通じない Season2|1/6|monaxmedaka|續作
+用鍋子擋子彈的同時|鍋に弾丸を受けながら|1/6|nabenitama|新作
+異世界轉生騷動記|異世界転生騒動記|1/6|soudouki_anime|新作
+淘氣！刀劍亂舞|わんぱく！刀剣乱舞|1/6||新作
+轉生精靈精通魔法後踏上旅程，因為長壽而成為活生生的傳說|魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる|1/7|tenseielf|新作
+一式警花動了戀心。|一式さんは恋を知りたい。|1/7|isshikisan_pr|新作
+SSS級死而復生的獵人|死して生きるSSS級ハンター|1/7|SSShunter_anime|新作
+虎鶇 -TSUGUMI PROJECT-|虎鶫 -TSUGUMI PROJECT-|1/7|toratsugumi_PJ|新作
+透過扭蛋增加同伴，組成最強的美少女軍團|ガチャを回して仲間を増やす 最強の美少女軍団を作り上げろ|1/7|gachanime_pr|新作
+路人臉千金～轉生成乙女遊戲世界的反派千金，為何會變成這樣～|モブ顔令嬢～乙女ゲー世界の悪役令嬢に転生したのにどうしてこうなった～|1/7||新作
+Charisma|カリスマ|1/7|charisma__house|新作
+你是地雷系女子嗎？地原同學|地雷なんですか？地原さん|1/8|chihara_anime|新作
+我在意的對象並不是男人|気になってる人が男じゃなかった|1/8|kinioto_PR|新作
+祝福 BLESS|ブレス|1/8|bless_anime|新作
+異世界小白玩家 用HP1展開最強最快的迷宮攻略|異世界マンチキン ーHP1のままで最強最速ダンジョン攻略ー|1/8|isekai_munchkin|新作
+被吊銷冒險者執照的大叔，與愛女一起歌頌悠閒人生|冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する|1/8|BokenshaLicense|新作
+厭倦了異世界享樂之後|異世界道楽に飽きたら|1/8||新作
+再一次的青春|アオハル・ワンスモア|1/8||新作
+要畫就要來真的|描くなるうえは|1/9|kakunaru_anime|新作
+貓與龍 第二季|猫と竜 第2期|1/9|NekoRyuu_PR|續作
+朱音落語 第二季|あかね噺 第2期|1/9|akanebanashi_PR|續作
+歷史之眼|ヒストリエ|1/9|historie_off|新作
+一拳超人 第三季 Part 2|ワンパンマン 第3期 第2クール|1/9|opm_anime|續作
+平屋慢生活|ひらやすみ|1/9|hirayasumi0426|新作
+BanG Dream！MyGO!!!!! // Ave Mujica|BanG Dream! MyGO!!!!! // Ave Mujica|1/9||續作
+傷口與繃帶|傷口と包帯|1/9|houtaidoumei|新作
+愛情接合器|電撃デイジー|1/9|daisy_anime_pr|新作
+悠久愚者・阿茲利的賢者之道|悠久の愚者アズリーの、賢者のすゝめ|1/9|asley_anime|新作
+蝙蝠殺手|MURCIÉLAGO-ムルシエラゴ-|1/9|murcielago_anm|新作
+真・武士傳 YAIBA 第二季|真・侍伝 YAIBA 第2期|1/9|YAIBA_PR|續作
+卡片戰鬥!! 先導者 Veil Lift|カードファイト!! ヴァンガード ベールリフト|1/9||續作
+我是不才惡女～雛宮蝶鼠互換傳～ Part 2|ふつつかな悪女ではございますが 第2クール|1/10|futsutsuka_PR|續作
+香格里拉・開拓異境 第三季|シャングリラ・フロンティア 3rd season|1/10||續作
+肌肉魔法使 -MASHLE- 三魔對爭神覺者最終試驗篇|マッシュル-MASHLE- 三魔対争神覚者最終試験編|1/10|mashle_official|續作
+筆、手銬和事實婚|ペンと手錠と事実婚|1/10|pentowappa_PR|新作
+我這個真正的聖女遭到放逐。所以這個國家要完蛋了|真の聖女である私は追放されました。だからこの国はもう終わりです|1/10|shinnoseijo|新作
+殘月下的梅賽德斯|欠けた月のメルセデス|1/10|mercedes_anime|新作
+拉麵赤貓 第二季|ラーメン赤猫 其の二|1/10|ramenakaneko|續作
+我與悠哥哥！|俺と悠兄！|1/10|oretoyunii|新作
+殺手寓言 第二季|ザ・ファブル 第2期|1/10|the_fable_anime|續作
+遊戲世界轉生〈地職〉|ゲーム世界転生〈ダン活〉～ゲーマーは【ダンジョン就活のススメ】を〈はじめから〉プレイする～|1/10|dankatsu_anime|新作
+ARCANADEA 阿爾卡納蒂亞|アルカナディア|1/10|arcanadea_info|新作
+風之繼承者|風を継ぐもの|1/10|kaze_tsugu|新作
+Love Live！蓮之空女學院學園偶像俱樂部|ラブライブ！蓮ノ空女学院スクールアイドルクラブ|1/10|hasunosora_SIC|新作
+JOSEMARU|じょせまる|1/10||新作
+Peropero★Sparkles|ペロペロ★スパ～クルズ|1/10||新作
+モモモ！ニニモ|モモモ！ニニモ|1/10||新作
+小紅帽，在旅途中遇見屍體|赤ずきん、旅の途中で死体と出会う。|1/11|akazukin_anime|新作
+巨人大小姐|ジャイアントお嬢様|1/12|giant_ojosama|新作
+世界頂尖的暗殺者轉生為異世界貴族 第二季|世界最高の暗殺者、異世界貴族に転生する Season2|1/13|ansatsu_kizoku|續作
+在異世界獲得超強能力的我，在現實世界照樣無敵 第二季|異世界でチート能力を手にした俺は、現実世界をも無双する 2nd Season|1/13|iseleve_anime|續作
+狼與辛香料 MERCHANT MEETS THE WISE WOLF 第二季|狼と香辛料 MERCHANT MEETS THE WISE WOLF 第2期|1/14|Spicy_Wolf_Prj|續作
+喵的咧～貓咪戲說三國志|ねこねこ三国志|1/18||新作
+SAKAMOTO DAYS 坂本日常 第二季|SAKAMOTO DAYS 第2期|1/19|SAKAMOTODAYS_PR|續作
+THE ONE PIECE|THE ONE PIECE|2/4|theop_official|新作
+隻狼：永不擊敗|SEKIRO: NO DEFEAT|冬季|sekiro_nd_anime|新作
+地球的拉泰爾 第二季|地球のラテール 第2シーズン|冬季||續作`,
+"4": `藥師少女的獨語 第三季 Part 2|薬屋のひとりごと 第3期 第2クール|4/2|kusuriya_PR|續作
+戰鬥陀螺X 新篇|BEYBLADE X スピンクラウンウォー編|4/2||續作
+神樂鉢|カグラバチ|4/3||新作
+數碼寶貝 青空之證|デジモンアオノアカシ|4/4||新作
+幼稚園WARS|幼稚園WARS|4/10||新作
+躍動青春 第二季|スキップとローファー 2nd season|4月||續作
+我內心的糟糕念頭 第三季|僕の心のヤバイやつ 第3期|4月||續作
+失憶投捕 第二季|忘却バッテリー 第2期|4月||續作
+搖曳露營△ 第四季|ゆるキャン△ SEASON４|4月||續作
+千戀＊萬花|千恋＊万花|4月||新作
+戀愛吧，假面天使！|恋せよまやかし天使ども|4月||新作
+非自願的不死冒險者 第二季|望まぬ不死の冒険者 第2期|4月||續作
+用稅金買的書|税金で買った本|4月||新作
+七位沉睡公主|7人の眠り姫|4月||新作
+新烏龍派出所|新こちら葛飾区亀有公園前派出所|4月||續作
+LONA|LONA|4月||新作
+古書堂事件手帖|ビブリア古書堂の事件手帖|4月||新作
+命運的倒帶士|運命の巻戻士|4月||新作
+眼鏡仔、偶爾、是不良|メガネ、時々、ヤンキーくん|4月||新作
+桃源暗鬼 ～日光・華嚴瀑布篇～ Part 2|桃源暗鬼 ～日光・華厳の滝編～ 第2クール|4月|tougenanki_anm|續作
+青之蘆葦 第二季 Part 2|アオアシ Season2 第2クール|4月|aoashi_pr|續作
+魔女和傭兵|魔女と傭兵|4月||新作
+淚雨與小夜曲|涙雨とセレナーデ|4月||新作
+最強魔法師的隱遁計畫|最強魔法師の隠遁計画|4月||新作
+南家三姊妹 從今以後|みなみけ これから|4月||續作
+本命對我依然執著|推しの一途すぎる執着を、私はまだ知らない|4月||新作
+緋彈的亞莉亞 Corto|緋弾のアリア Corto|4月||續作
+暴食狂戰士 第二季|暴食のベルセルク 第2期|4月||續作
+魔王軍團性懷不軌|魔のものたちは企てる|4月||新作
+重兵裝型女高中生|重兵装型女子高生|4月||新作
+舞動的千年家族|踊る千年家族|4月||新作
+放學後的偶像有個祕密|放課後のアイドルには秘密がある|4月||新作
+放學後回家小確幸|放課後帰宅びより|4月||新作
+加奈子的幸福殺手生活|幸せカナコの殺し屋生活|4月||新作
+狐狸女孩Q|ゆらゆらQ|4月||新作
+關於我轉生變成史萊姆這檔事 克雷曼重生復仇|転生したらスライムだった件 クレイマンREVENGE|4月|ten_sura_anime|續作
+機動戰士鋼彈RG XARX-ZERO|機動戦士ガンダムRG XARX-ZERO|4月||新作
+羅梅莉亞戰記 Part 2|ロメリア戦記 第2クール|4月|romelia_senki|續作
+墨田企鵝相關圖|すみだペンギン相関図|4月||新作
+閃電怪馬 新作動畫|みどりのマキバオー 新作アニメーション|4月||新作
+覺醒吧！貓奴|エレキシード|4月||新作
+楠木同學的高中出道計畫瀕臨失敗|楠木さんは高校デビューに失敗している|4月||新作
+Maiden Blood|Maiden Blood|4月||新作
+我喜歡的她喜歡的人|ぼくの好きな人が好きな人|4月||新作
+屁屁偵探|おしりたんてい|4月||續作
+尚善|尚善|4月||新作
+来る日もねこめ～わく|来る日もねこめ～わく|4月||新作
+朱色假面 Part 2|朱色の仮面 第2クール|4月|vermilion_PR|續作
+天下第一 日本最強武術家決定戰|テンカイチ 日本最強武芸者決定戦|4月||新作
+Free Fire Daybreak|Free Fire Daybreak|4月||新作
+壽命只剩半年的死神小姐|死神さんは余命半年|4月||新作
+飆馬野郎 JOJO的奇妙冒險 4th–6th STAGE|スティール・ボール・ラン ジョジョの奇妙な冒険 4th-6th STAGE|6/25|anime_jojo|續作`,
+"7": `膽大黨 第三季|ダンダダン 第3期|7月||續作
+關於我轉生變成史萊姆這檔事 第四季 Part 3|転生したらスライムだった件 第4期 第3クール|7月|ten_sura_anime|續作
+治癒魔法的錯誤使用法 第二季|治癒魔法の間違った使い方 第2期|7月||續作
+黑暗集會 第二季|ダークギャザリング 第2期|7月||續作
+先進醫療和魔法沒兩樣|高度に発達した医学は魔法と区別がつかない|7月||新作
+普通輕音社|ふつうの軽音部|7月||新作
+身為女性向遊戲的女主角挑戰最強生存劇|乙女ゲームのヒロインで最強サバイバル|7月||新作
+鏈鋸人 刺客篇|チェンソーマン 刺客篇|夏季||續作
+鵺之陰陽師|鵺の陰陽師|夏季||新作
+附帶柴犬的物件|シバつき物件|夏季||新作
+你要不要改當狸貓？|お前、タヌキにならねーか？|夏季||新作
+渡り鳥とカタツムリ|渡り鳥とカタツムリ|夏季||新作
+黃金神威 暴走列車篇|ゴールデンカムイ 暴走列車編|夏季|kamuy_anime|續作`,
+"10": `葬送的芙莉蓮 第三季 黃金鄉篇|葬送のフリーレン 第3期 黄金郷編|10月|Anime_Frieren|續作
+迷宮飯 第二季|ダンジョン飯 第2期|10月||續作
+咒術迴戰 死滅迴游 後篇|呪術廻戦 死滅回游 後編|10月|animejujutsu|續作
+SPY×FAMILY 間諜家家酒 第四季|SPY×FAMILY Season 4|10月||續作
+WITCH WATCH 魔女守護者 第二季|ウィッチウォッチ 第2期|10月||續作
+境界觸發者（重製版）|ワールドトリガー 1stシーズン|10月||新作
+瑠璃龍龍|ルリドラゴン|秋季||新作
+超能力魔美|エスパー魔美|秋季||新作
+鬼太郎回來了 百壱物語|帰って来たゲゲゲの鬼太郎 百壱物語|秋季||續作`,
+"0": `盾之勇者成名錄 第五季|盾の勇者の成り上がり Season 5|2027年||續作
+無職轉生 第三季 Part 2|無職転生Ⅲ ～異世界行ったら本気だす～ 第2クール|2027年|mushokutensei_A|續作
+為美好的世界獻上祝福！4|この素晴らしい世界に祝福を！4|2027年||續作
+不時輕聲地以俄語遮羞的鄰座艾莉同學 第二季|時々ボソッとロシア語でデレる隣のアーリャさん Season 2|2027年||續作
+歡迎來到實力至上主義的教室 第五季|ようこそ実力至上主義の教室へ 5th Season 2年生編2学期 前半|2027年|youkosozitsu|續作
+異世界魔王與召喚少女的奴隸魔術Ω 第三季|異世界魔王と召喚少女の奴隷魔術Ω 第3期|2027年||續作
+GATE 奇幻自衛隊 第二季|GATE SEASON2 自衛隊 彼の海にて、斯く戦えり|2027年||續作
+午夜的傾心旋律 第二季|真夜中ハートチューン 第2期|2027年|anime_mayochu|續作
+容易對付的惡魔大人 第二季|カナン様はあくまでチョロい 2 EASY|2027年|Kanan_Choroi|續作
+GACHIAKUTA 第二季|ガチアクタ 第2期|2027年||續作
+TANK CHAIR 戰車椅子 第二季|TANK CHAIR-戦車椅子- Season 2|2027年|anime_tankchair|續作
+螢火蟲的出嫁 第二季|ホタルの嫁入り 第2期|2027年|hotaru_anime_pr|續作
+雷霆3人組 第二季|サンダー3 SEASON2|2027年|thunder3_pyon|續作
+北斗之拳 -FIST OF THE NORTH STAR- Part 2|北斗の拳 -FIST OF THE NORTH STAR- 第2クール|2027年||續作
+夢想成為魔法少女 第二季|魔法少女にあこがれて 第2期|2027年||續作
+Fate/kaleid liner 魔法少女☆伊莉雅 FINALE|Fate/kaleid liner プリズマ☆イリヤ FINALE|2027年||續作
+一騎當千 Archetype Advent|一騎当千 Archetype Advent|2027年||新作
+少爺君 REBORN|おぼっちゃまくん REBORN|2027年||新作
+Dual Shadow～Precure Villain Heroines～|デュアルシャドウ～Precure Villain Heroines～|2027年||續作
+和尾守積美希共度奇幻日常|尾守つみきと奇日常。|2027年||新作
+黑夜遊行|ブラックナイトパレード|2027年||新作
+轉生魔女宣告破滅|転生魔女は滅びを告げる|2027年||新作
+王者的求婚|王様のプロポーズ|2027年||新作
+貴安，要來一局嗎？|貴安，要來一局嗎？|2027年||新作
+我的死亡旗標停不下來|俺の死亡フラグが留まるところを知らない|2027年|mb_orefura|新作
+雨夜之月|雨夜の月|2027年||新作
+冒牌鍊金術師|ニセモノの錬金術師|2027年||新作
+反派千金的體內之人|悪役令嬢の中の人|2027年||新作
+反派千金被放逐之後！用教會改革飯過悠閒修女生活|悪役令嬢の追放後！ 教会改革ごはんで悠々シスター暮らし|2027年||新作
+請永遠指名我！|永久指名おねがいします！|2027年||新作
+再婚皇后|再婚承認を要求します|2027年||新作
+Gifted 天賦異稟|ギフテッド|2027年||新作
+無法出聲的少女認為「她太溫柔了」|声がだせない少女は「彼女が優しすぎる」と思っている|2027年||新作
+最弱的我靠〈穿牆BUG〉出人頭地|最弱な僕は＜壁抜けバグ＞で成り上がる|2027年||新作
+Ghost of Tsushima: Legends|Ghost of Tsushima: Legends|2027年||新作
+正想向家鄉的霸凌者報仇，另一場戰鬥卻開始了。|地元のいじめっ子達に仕返ししようとしたら、別の戦いが始まった。|2027年||新作
+性別「蒙娜麗莎」的你。|性別「モナリザ」の君へ。|2027年||新作
+戰奏教室|戦奏教室|2027年||新作
+那個人，後來……|その者。のちに…|2027年||新作
+DEATH STRANDING ISOLATIONS（暫名）|DEATH STRANDING ISOLATIONS|2027年||新作
+七屋志信的寶石匣|七つ屋 志のぶの宝石匣|2027年||新作
+25點，在赤坂|25時、赤坂で|2027年||新作
+入學傭兵|入学傭兵|2027年||新作
+鬥神轉生記|闘神転生記|2027年||新作
+春之風暴與怪獸|春の嵐とモンスター|2027年||新作
+ぬるめた|ぬるめた|2027年||新作
+乃亞學姊是朋友。|のあ先輩はともだち。|2027年||新作
+Phantom Busters|ファントムバスターズ|2027年||新作`
+};
+const INTRO = {}, SEQ = {};
+/* ===== 程式 ===== */
+const Q=[["1","冬番","w"],["4","春番","p"],["7","夏番","s"],["10","秋番","a"],["0","未定","u"]];
+const $=i=>document.getElementById(i), KEY="anime2027";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const all=[], lab=(m,n)=>m==="0"?"2027 年內，月份未定":m+"月 "+n;
+for(const [m,name,c] of Q) for(const l of DATA[m].split("\n")){
+  if(!l.trim())continue;
+  const [zh,jp,d,x,kind]=l.split("|");SEQ[jp]=[kind,x];all.push({m,name,c,zh,jp,d,id:m+"|"+jp});
+}
+let seen=new Set(),cur="1";
+try{seen=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));localStorage.setItem(KEY+"-test","1")}catch(e){$("warn").hidden=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch(e){$("warn").hidden=false}};
+const picked=m=>all.filter(a=>seen.has(a.id)&&(!m||a.m===m));
+const norm=s=>s.normalize("NFKC").toLowerCase().replace(/\s/g,"");
+function counts(){
+  $("n").textContent=picked().length;
+  for(const [m] of Q)$("c"+m).textContent=picked(m).length+" / "+all.filter(a=>a.m===m).length;
+}
+for(const [m,name,c] of Q){
+  const b=el("button","q "+c),n=el("b","",m==="0"?"?":m);if(m!=="0")n.append(el("small","","月"));
+  const s=el("span","",name+" "),k=el("em");k.id="c"+m;k.style.fontStyle="normal";s.append(k);
+  b.append(n,s);b.dataset.m=m;b.onclick=()=>{cur=m;$("find").value="";$("has").checked=$("sq").checked=false;draw()};$("year").append(b);
+}
+/* 介紹：電腦擺隻 mouse 上去有預覽，撳「介紹」睇全文（手機都得） */
+const paras=a=>INTRO[a.jp].trim().split(/\n\s*\n/).map(s=>el("p","",s.trim()));
+let timer;
+const hideTip=()=>{clearTimeout(timer);$("tip").hidden=true};
+function openIntro(a){
+  hideTip();const B=$("ibody"),h=el("h2","",a.zh),x=el("button","btn","閂咗佢");h.id="ih";
+  x.onclick=()=>$("intro").close();
+  B.replaceChildren(h,el("div","meta",a.jp+"　"+a.m+"月 "+a.name),...paras(a),x);
+  $("intro").className=a.c;$("intro").showModal();$("intro").scrollTop=0;
+}
+$("intro").onclick=e=>{if(e.target===$("intro"))$("intro").close()};
+function infoBtn(a){const b=el("button","info","介紹");b.setAttribute("aria-label","睇介紹："+a.zh);b.onclick=()=>openIntro(a);return b}
+function seqLink(a){
+  const [msg,h]=SEQ[a.jp],l=el("a","seq");l.target="_blank";l.rel="noopener noreferrer";
+  l.href=h?"https://x.com/"+h:"https://x.com/search?q="+encodeURIComponent(a.jp.replace(/ (TVSP|第4章)$/,"")+" 公式");
+  l.append(el("span","",msg),el("span","",h?"官方 X ↗":"X 搜尋 ↗"));return l}
+function hover(node,a){
+  if(!matchMedia("(hover:hover)").matches)return;
+  node.onmouseenter=()=>{clearTimeout(timer);timer=setTimeout(()=>{
+    const T=$("tip"),r=node.getBoundingClientRect();T.className=a.c;T.replaceChildren(...paras(a));T.hidden=false;
+    const w=T.offsetWidth,h=T.offsetHeight;
+    let x=r.right+8;if(x+w>innerWidth-8)x=r.left-w-8;
+    let y=r.top;if(x<8){x=Math.max(8,Math.min(r.left,innerWidth-w-8));y=r.bottom+8}
+    T.style.left=x+"px";T.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+"px"},300)};
+  node.onmouseleave=hideTip;
+}
+addEventListener("scroll",hideTip,{passive:true});
+function draw(){
+  hideTip();
+  const q=norm($("find").value),only=$("only").checked,has=$("has").checked,sq=$("sq").checked,wide=q||has||sq,L=$("list");L.textContent="";
+  for(const b of $("year").children)b.setAttribute("aria-pressed",!wide&&b.dataset.m===cur);
+  let shown=0;
+  for(const [m,name,c] of Q){
+    if(!wide&&m!==cur)continue;
+    const xs=all.filter(a=>a.m===m&&(!q||norm(a.zh+a.jp).includes(q))&&(!only||seen.has(a.id))&&(!has||INTRO[a.jp])&&(!sq||SEQ[a.jp][0]==="續作"));
+    if(!xs.length)continue;shown+=xs.length;
+    const sec=el("section",c);sec.append(el("h2","",lab(m,name)));
+    let last=null,set;
+    for(const a of xs){
+      if(a.d!==last){
+        last=a.d;const day=el("div","day"),h=el("h3","",a.d),p=a.d.split("/").map(Number);
+        if(p.length===2){const y=m==="1"&&p[0]===12?2026:2027;
+          h.append(el("small","",(y===2026?"2026 ":"")+"星期"+"日一二三四五六"[new Date(y,p[0]-1,p[1]).getDay()]))}
+        else if(m!=="0")h.append(el("small","","日期未定"));
+        set=el("div","set");day.append(h,set);sec.append(day);
+      }
+      const w=el("div","it"),l=el("label"),i=el("input"),d=el("div","",a.zh);i.type="checkbox";i.checked=seen.has(a.id);
+      i.onchange=()=>{i.checked?seen.add(a.id):seen.delete(a.id);save();counts()};
+      if(a.jp!==a.zh){const j=el("small","",a.jp);j.lang="ja";d.append(j)}
+      l.append(i,d);w.append(l);if(INTRO[a.jp]){w.append(infoBtn(a));hover(w,a)}if(SEQ[a.jp])w.append(seqLink(a));set.append(w);
+    }
+    L.append(sec);
+  }
+  if(!shown)L.append(el("p","none",q?"搵唔到，試下用日文名或者短啲嘅字。":has||sq?"冇符合嘅動畫。":"呢度仲未剔到任何動畫。"));
+  counts();
+}
+$("find").oninput=draw;$("only").onchange=$("has").onchange=$("sq").onchange=draw;
+$("note").textContent="資料查到 "+SEQ_DATE+"，未開播嘅日期可能會改，最新以官方 X 為準。";
+function view(res){
+  hideTip();
+  $("pick").hidden=res;$("result").hidden=!res;$("sub").hidden=res;
+  $("title").textContent=res?"我嘅 2027 追番表":"2027 動畫總表";
+  $("go").textContent=res?"返去再剔":"生成我嘅表";
+  res?table():draw();scrollTo(0,0);$("title").focus({preventScroll:true});
+}
+$("go").onclick=()=>view($("result").hidden);
+function table(){
+  const R=$("result"),xs=picked();R.textContent="";
+  if(!xs.length){R.append(el("p","none","你仲未剔任何動畫，返去剔咗先啦。"));return}
+  R.append(el("div","big",xs.length+" 套"),el("p","",Q.map(([m,n])=>n+" "+picked(m).length).join("　")));
+  const acts=el("div","acts"),btn=(t,f)=>{const b=el("button","btn",t);b.onclick=()=>f(b);acts.append(b)};
+  btn("複製文字",async b=>{
+    const t="我 2027 年想追 "+xs.length+" 套動畫\n"+Q.filter(([m])=>picked(m).length).map(([m,n])=>"\n【"+lab(m,n)+"】"+picked(m).length+" 套\n"+picked(m).map(a=>"・"+a.zh).join("\n")).join("\n");
+    let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){
+      const a=el("textarea");a.value=t;document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}
+    b.textContent=ok?"複製咗":"複製唔到";setTimeout(()=>b.textContent="複製文字",1800)});
+  btn("下載 CSV",()=>{
+    const f=v=>'"'+v.replace(/"/g,'""')+'"',a=el("a");
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+[["季度","中文名","日文名","首播"],...xs.map(a=>[lab(a.m,a.name),a.zh,a.jp,a.d])].map(r=>r.map(f).join(",")).join("\r\n")],{type:"text/csv"}));
+    a.download="my-anime-2027.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+  let armed=false;
+  btn("清除所有剔",b=>{if(!armed){armed=true;b.textContent="確定清除？再撳一次";setTimeout(()=>{armed=false;b.textContent="清除所有剔"},4000);return}
+    seen.clear();save();counts();table()});
+  R.append(acts);
+  const T=el("table"),H=el("thead"),hr=el("tr");
+  for(const [t,c] of [["#"],["動畫"],["日文名","jp"],["首播"]]){const h=el("th",c,t);h.scope="col";hr.append(h)}
+  H.append(hr);T.append(H);let i=0;
+  for(const [m,n,c] of Q){
+    const ys=picked(m);if(!ys.length)continue;
+    const B=el("tbody",c),r=el("tr"),h=el("th","",lab(m,n)+"（"+ys.length+" 套）");h.colSpan=4;r.append(h);B.append(r);
+    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(INTRO[a.jp])z.append(infoBtn(a));if(a.jp!==a.zh)z.append(el("small","",a.jp));if(SEQ[a.jp])z.append(seqLink(a));
+      r.append(el("td","",++i),z,el("td","jp",a.jp),el("td","",a.d));B.append(r)}
+    T.append(B);
+  }
+  R.append(T);
+}
+draw();
+</script>
+</body>
+</html>
