@@ -53,6 +53,14 @@ td .info{border:0;min-height:32px;min-width:0;padding:0 8px;margin-left:4px;bord
 #intro h2{margin:0;font-size:24px;line-height:1.3;color:var(--ink)}
 #intro .meta{color:var(--dim);font-size:14px;margin-top:4px}
 #intro .btn{margin-top:20px}
+.songs{margin-top:16px;border-top:1px solid var(--line)}
+.songs>*{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.songs b{flex:none;width:76px;color:var(--c);font-size:14px}
+.songs span{flex:1;min-width:0;overflow-wrap:anywhere}
+.songs small{display:block;color:var(--dim);font-size:13px}
+.songs i{flex:none;font-style:normal;font-size:14px;font-weight:700;color:var(--c)}
+a.song:hover span{text-decoration:underline}
+#tip .songs{margin-top:10px}#tip .songs:first-child{margin-top:0;border-top:0}#tip .songs>*{padding:6px 0}#tip .songs>:last-child{border:0;padding-bottom:0}#tip i{display:none}
 .it{flex-wrap:wrap}
 .it label{flex:1 1 0}
 .seq{flex:1 0 100%;display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-top:1px solid var(--line);color:var(--c);font-size:14px;font-weight:700;text-decoration:none}
@@ -309,6 +317,71 @@ DEATH STRANDING ISOLATIONS（暫名）|DEATH STRANDING ISOLATIONS|2027年||新�
 Phantom Busters|ファントムバスターズ|2027年||新作`
 };
 const INTRO = {}, SEQ = {};
+/* ===== 主題曲 =====
+   每行一套：月份|日文名|片頭曲（OP）|歌手|片尾曲（ED）|歌手（未知就留空） */
+const SONG=Object.fromEntries(`1|ディズニー ツイステッドワンダーランド ザ アニメーション エピソード オブ サバナクロー|Piece of my world|Night Ravens|DIADEM|サバナクロー寮
+1|スピリットサークル|ZendaiMimon|Girls Archives.|此処がどんな世界でも|永瀬アンナ
+1|〈物語〉シリーズ オフ＆モンスターシーズン 業物語 かれんオウガ|honey mastered|阿良々木火憐（喜多村英梨）|主題歌：シェルター|紫今
+1|おデブ悪女に転生したら、なぜかラスボス王子様に執着されています|ヨーロレヨーエン|REIRIE|シルエットレター|SERRA
+1|姫騎士様のヒモ|TRUE-TABOO|MYTH & ROID|偽花|sajou no hana
+1|魔入りました！入間くん if Episode of 魔フィア|アングラ|Gero|Target & Iris|Billyrrom
+1|すだちの魔王城|青春曜日|Mega Shinnosuke|超快晴コンティニュー！！|大空スバル
+1|アラフォー賢者の異世界生活日記|世界は俺を休ませない|クレイジーケンバンド|あれこれダイブ|セレスティーナ・ヴァン・ソリステア（CV:会沢紗弥）
+1|雑用付与術師が自分の最強に気付くまで|Ecstatic Buffer|LiSA|revive|Mori Calliope
+1|マリッジトキシン 第2期|ラブプロモーション(feat. Eve)|muque|GEL|NAQT VANE
+1|茉莉花官吏伝|花噺|KANA-BOON|諦めの悪い星|さらさ
+1|メラ×デス 死神と僕の異常な恋|Zer0 Grav1ty|Midnight Grand Orchestra feat.「••••••-」|しぬくらいに|Kvi Baba
+1|新 美味しんぼ|PROMISE ME|牧野由依|証|Skoop On Somebody
+1|結界師の一輪華|一輪華|なにわ男子|恋してる、feat.ダズビー,神山羊|MAISONdes
+1|黒岩メダカに私の可愛いが通じない Season2|メチャチュウ!!|HIMEHINA|初恋のディストーション|Straight Angeli
+1|鍋に弾丸を受けながら|君となら歩けるよ。|りりあ。|Wanderlust|tayori
+1|異世界転生騒動記|異世界|Maverick Mom|Brand new day|ときのそら
+1|魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる|ブレス|ao|じゃあまた、来世でも|moon drop
+1|一式さんは恋を知りたい。|剛よく恋を制す！？|えなこ|恋のDING♡DONG|亜咲花
+1|死して生きるSSS級ハンター|FEEL ALIVE|THE JET BOY BANGERZ|Fading|THE SPELLBOUND×BOOM BOOM SATELLITES
+1|虎鶫 -TSUGUMI PROJECT-|SHIMA|Mili||
+1|ガチャを回して仲間を増やす 最強の美少女軍団を作り上げろ|プルミー！ feat. 花譜|伊根|KAKINKA ☆ KINKA！|ノール・ファニャ、エステル、シスハ・アルヴィ
+1|地雷なんですか？地原さん|曖昧マイン|地原 舞(CV.鈴代紗弓)|未完成のハート|Sou
+1|気になってる人が男じゃなかった|Breed|Nirvana|NO DOUBT|音羽-otoha-
+1|ブレス|ぶんしゃからか|tuki.|New Page|HIKKA
+1|異世界マンチキン ーHP1のままで最強最速ダンジョン攻略ー|賽|LIL LEAGUE|残火|ZAQ
+1|冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する|溺愛|柴田聡子|送る|MONO NO AWARE
+1|異世界道楽に飽きたら|G・U・M|BREIMEN|寄り道スケッチ|丸山純奈
+1|アオハル・ワンスモア|||二人合わせ|小林隼人（CV：海渡翼）＆大西律（CV：浦和希）
+1|描くなるうえは|キミイロヒラリ|shallm|セリフはいらない|インナージャーニー
+1|猫と竜 第2期|ナツメ|春茶|めざめ|KI_EN
+1|あかね噺 第2期|魅せられてしまった|SUPER BEAVER|ひとに|SUPER BEAVER
+1|ヒストリエ|真っ白|ヨルシカ|アンフィリア|レトロリロン
+1|ワンパンマン 第3期 第2クール|Never Done～最強VS最恐～|JAM Project|惑星の片隅|古川慎
+1|ひらやすみ|||風味絶佳|TOMOO
+1|BanG Dream! MyGO!!!!! // Ave Mujica|いじわる|MyGO!!!!!|片頭曲 OP：Vertigo|Ave Mujica
+1|モブ顔令嬢～乙女ゲー世界の悪役令嬢に転生したのにどうしてこうなった～|主題歌：魔訶不思議でございます。～mob 2nd|柏木ひなた||
+1|傷口と包帯|Show Me All Your Pain|MIYAVI||
+1|電撃デイジー|ブルーデイジー|Tani Yuuki|合言葉|Leina
+1|悠久の愚者アズリーの、賢者のすゝめ|321 Smiling|岬なこ、sajou no hana|ミライノビジョン|ARCANA PROJECT
+1|MURCIÉLAGO-ムルシエラゴ-|LILY (HENDRIX ORGASM)|ALI|CRUSH'EM ALL|EMNW
+1|真・侍伝 YAIBA 第2期|CHASE!|CHiCO with HoneyWorks|花も団子も後回し|HoneyWorks meets 兎田ぺこら
+1|カードファイト!! ヴァンガード ベールリフト|シルベール|FAKE TYPE.|Believe in my existence|RAISE A SUILEN
+1|ふつつかな悪女ではございますが 第2クール|My SiStar|yama|炎舞|五鳥蓮
+1|シャングリラ・フロンティア 3rd season|THE WAY OF THE WOLF|ポルノグラフィティ|Laggy|HALVES
+1|マッシュル-MASHLE- 三魔対争神覚者最終試験編|I'm not the Villain|HANA|Gu-Pan|ピラフ星人
+1|ペンと手錠と事実婚|未解決で、ロマンスで。|水瀬いのり|メッセージ|saeco
+1|真の聖女である私は追放されました。だからこの国はもう終わりです|祈りうた|H△G|日のあたる場所|エリアーヌ (CV.田澤茉純)、ナイジェル (CV.八代拓)
+1|欠けた月のメルセデス|Vollmond|East Of Eden|月の裏側|やなぎなぎ
+1|ラーメン赤猫 其の二|帰っておいで|離婚伝説|Akari.|Hana Hope
+1|俺と悠兄！|ミスマッチマーチ feat.莉犬|オーイシマサヨシ|ぴゅあ Heart Beat|沢代椿、清水悠
+1|ザ・ファブル 第2期|NOIR|Reol|DIAMOND|OKAMOTO'S
+1|ゲーム世界転生〈ダン活〉～ゲーマーは【ダンジョン就活のススメ】を〈はじめから〉プレイする～|Play the Play|MindaRyn|My Life Story|LINKL PLANET
+1|アルカナディア|ディアユー|Sou|アイムチ|SILENT SIREN
+1|風を継ぐもの|風を継ぐもの|くるり、羊文学|涙の河|羊文学、くるり
+1|赤ずきん、旅の途中で死体と出会う。|赤いフードにご用心|朔雀|Trick and Treat|harmoe
+1|ジャイアントお嬢様|ジャイアントヒロイン|オーイシマサヨシ|ビグラブ|HoneyWorks feat.ハコニワリリィ
+1|世界最高の暗殺者、異世界貴族に転生する Season2|TWIN FLAMES|majiko × Daoko|鏡|Nowlu
+1|異世界でチート能力を手にした俺は、現実世界をも無双する 2nd Season|No Eden|家入レオ|水星|理芽
+1|狼と香辛料 MERCHANT MEETS THE WISE WOLF 第2期|ふたりがふたりでいるために|Saucy Dog|車輪|Laura day romance
+1|ねこねこ三国志|主題歌：人望猫|MHRJ||
+1|SAKAMOTO DAYS 第2期|パパはいまだにJuvenile|Creepy Nuts|MARK|WurtS
+1|SEKIRO: NO DEFEAT|KIN-GYO|KITAMI|Blu|坂本龍一`.split("\n").map(l=>{const [m,k,...v]=l.split("|");return [m+"|"+k,v]}));
 /* ===== 程式 ===== */
 const Q=[["1","冬番","w"],["4","春番","p"],["7","夏番","s"],["10","秋番","a"],["0","未定","u"]];
 const $=i=>document.getElementById(i), KEY="anime2027";
@@ -333,17 +406,26 @@ for(const [m,name,c] of Q){
   b.append(n,s);b.dataset.m=m;b.onclick=()=>{cur=m;$("find").value="";$("has").checked=$("sq").checked=false;draw()};$("year").append(b);
 }
 /* 介紹：電腦擺隻 mouse 上去有預覽，撳「介紹」睇全文（手機都得） */
-const paras=a=>INTRO[a.jp].trim().split(/\n\s*\n/).map(s=>el("p","",s.trim()));
+const paras=a=>!INTRO[a.jp]?[]:INTRO[a.jp].trim().split(/\n\s*\n/).map(s=>el("p","",s.trim()));
+const more=a=>INTRO[a.jp]||SONG[a.id];
+/* 主題曲：撳歌名去 YouTube 搜尋 */
+function songs(a){
+  const v=SONG[a.id];if(!v)return [];const box=el("div","songs");
+  [["片頭曲 OP",v[0],v[1]],["片尾曲 ED",v[2],v[3]]].forEach(([k,s,by])=>{if(!s)return;const t=s.match(/^(主題歌|片頭曲 OP)：/);if(t){k=t[1];s=s.slice(t[0].length)}
+    const l=el("a","song"),n=el("span","",s);l.target="_blank";l.rel="noopener noreferrer";
+    l.href="https://www.youtube.com/results?search_query="+encodeURIComponent(s+" "+(by==="歌手未公開"?a.jp:by));
+    n.lang="ja";n.append(el("small","",by));l.append(el("b","",k),n,el("i","","YouTube ↗"));box.append(l)});
+  return [box]}
 let timer;
 const hideTip=()=>{clearTimeout(timer);$("tip").hidden=true};
 function openIntro(a){
   hideTip();const B=$("ibody"),h=el("h2","",a.zh),x=el("button","btn","閂咗佢");h.id="ih";
   x.onclick=()=>$("intro").close();
-  B.replaceChildren(h,el("div","meta",a.jp+"　"+a.m+"月 "+a.name),...paras(a),x);
+  B.replaceChildren(h,el("div","meta",a.jp+"　"+lab(a.m,a.name)),...paras(a),...songs(a),x);
   $("intro").className=a.c;$("intro").showModal();$("intro").scrollTop=0;
 }
 $("intro").onclick=e=>{if(e.target===$("intro"))$("intro").close()};
-function infoBtn(a){const b=el("button","info","介紹");b.setAttribute("aria-label","睇介紹："+a.zh);b.onclick=()=>openIntro(a);return b}
+function infoBtn(a){const t=INTRO[a.jp]?"介紹":"歌曲",b=el("button","info",t);b.setAttribute("aria-label",t+"："+a.zh);b.onclick=()=>openIntro(a);return b}
 function seqLink(a){
   const [msg,h]=SEQ[a.jp],l=el("a","seq");l.target="_blank";l.rel="noopener noreferrer";
   l.href=h?"https://x.com/"+h:"https://x.com/search?q="+encodeURIComponent(a.jp.replace(/ (TVSP|第4章)$/,"")+" 公式");
@@ -351,7 +433,7 @@ function seqLink(a){
 function hover(node,a){
   if(!matchMedia("(hover:hover)").matches)return;
   node.onmouseenter=()=>{clearTimeout(timer);timer=setTimeout(()=>{
-    const T=$("tip"),r=node.getBoundingClientRect();T.className=a.c;T.replaceChildren(...paras(a));T.hidden=false;
+    const T=$("tip"),r=node.getBoundingClientRect();T.className=a.c;T.replaceChildren(...paras(a),...songs(a));T.hidden=false;
     const w=T.offsetWidth,h=T.offsetHeight;
     let x=r.right+8;if(x+w>innerWidth-8)x=r.left-w-8;
     let y=r.top;if(x<8){x=Math.max(8,Math.min(r.left,innerWidth-w-8));y=r.bottom+8}
@@ -381,7 +463,7 @@ function draw(){
       const w=el("div","it"),l=el("label"),i=el("input"),d=el("div","",a.zh);i.type="checkbox";i.checked=seen.has(a.id);
       i.onchange=()=>{i.checked?seen.add(a.id):seen.delete(a.id);save();counts()};
       if(a.jp!==a.zh){const j=el("small","",a.jp);j.lang="ja";d.append(j)}
-      l.append(i,d);w.append(l);if(INTRO[a.jp]){w.append(infoBtn(a));hover(w,a)}if(SEQ[a.jp])w.append(seqLink(a));set.append(w);
+      l.append(i,d);w.append(l);if(more(a)){w.append(infoBtn(a));hover(w,a)}if(SEQ[a.jp])w.append(seqLink(a));set.append(w);
     }
     L.append(sec);
   }
@@ -422,7 +504,7 @@ function table(){
   for(const [m,n,c] of Q){
     const ys=picked(m);if(!ys.length)continue;
     const B=el("tbody",c),r=el("tr"),h=el("th","",lab(m,n)+"（"+ys.length+" 套）");h.colSpan=4;r.append(h);B.append(r);
-    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(INTRO[a.jp])z.append(infoBtn(a));if(a.jp!==a.zh)z.append(el("small","",a.jp));if(SEQ[a.jp])z.append(seqLink(a));
+    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(more(a))z.append(infoBtn(a));if(a.jp!==a.zh)z.append(el("small","",a.jp));if(SEQ[a.jp])z.append(seqLink(a));
       r.append(el("td","",++i),z,el("td","jp",a.jp),el("td","",a.d));B.append(r)}
     T.append(B);
   }

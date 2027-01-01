@@ -53,6 +53,14 @@ td .info{border:0;min-height:32px;min-width:0;padding:0 8px;margin-left:4px;bord
 #intro h2{margin:0;font-size:24px;line-height:1.3;color:var(--ink)}
 #intro .meta{color:var(--dim);font-size:14px;margin-top:4px}
 #intro .btn{margin-top:20px}
+.songs{margin-top:16px;border-top:1px solid var(--line)}
+.songs>*{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.songs b{flex:none;width:76px;color:var(--c);font-size:14px}
+.songs span{flex:1;min-width:0;overflow-wrap:anywhere}
+.songs small{display:block;color:var(--dim);font-size:13px}
+.songs i{flex:none;font-style:normal;font-size:14px;font-weight:700;color:var(--c)}
+a.song:hover span{text-decoration:underline}
+#tip .songs{margin-top:10px}#tip .songs:first-child{margin-top:0;border-top:0}#tip .songs>*{padding:6px 0}#tip .songs>:last-child{border:0;padding-bottom:0}#tip i{display:none}
 .it{flex-wrap:wrap}
 .it label{flex:1 1 0}
 .seq{flex:1 0 100%;display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-top:1px solid var(--line);color:var(--c);font-size:14px;font-weight:700;text-decoration:none}
@@ -473,6 +481,247 @@ Duel Masters LOST ～断罪の少年～ 第4章|新篇 失楽の訣闘|
 ロメリア戦記|Part 2 2027年4月|romelia_senki
 朱色の仮面|Part 2 2027年4月|vermilion_PR
 ドラゴンボール超 ビルス|新篇 銀河巡邏隊|DB_anime_info`.split("\n").map(l=>{const [k,...v]=l.split("|");return [k,v]}));
+/* ===== 主題曲 =====
+   每行一套：月份|日文名|片頭曲（OP）|歌手|片尾曲（ED）|歌手（未知就留空） */
+const SONG=Object.fromEntries(`1|青のミブロ 芹沢暗殺編|Blue Noise|Ryosuke Yamada|泡沫|崎山蒼志
+1|アンデッドアンラック ウィンター編|０１|女王蜂||
+1|勇者パーティを追い出された器用貧乏|シルベ|常闇トワ||
+1|勇者刑に処す 懲罰勇者9004隊刑務記録|Kill the Noise|SPYAIR||
+1|Fate/strange Fake|PROVANT|SawanoHiroyuki[nZk]: Jean-Ken Johnny & TAKUMA|潜在的なアイ|13.3g
+1|多聞くん今どっち！？|Sweet Magic|F/ACE|花と夢|F/ACE
+1|花ざかりの君たちへ|アドレナ|YOASOBI|BABY|YOASOBI
+1|魔術師クノンは見えている|ラケナリアの夢|ヰ世界情緒|Story feat. katagiri|KOHTA YAMAMOTO
+1|違国日記|ソナーレ|TOMOO|言伝|Bialystocks
+1|拷問バイトくんの日常|GO GO PARADISE!!|GRANRODEO|明日天気になぁれ|寺島拓篤
+1|貴族転生～恵まれた生まれから最強の力を得る～|Break off|SUPER★DRAGON|You’ll Be In My Heart〜そばに〜|アリーチェ（CV.橘杏咲）
+1|綺麗にしてもらえますか。|綺麗。|ゆう。|若葉のころ|清浦夏実
+1|ヴィジランテ -僕のヒーローアカデミア ILLEGALS- 第2期|CATCH!!!|すりぃ|ミス・ユー|シャイトープ
+1|ゴールデンカムイ 最終章|黄金の彼方|Awich × ALI|The Ballad|Ken Yokoyama
+1|幼馴染とはラブコメにならない|あいらびゅ♡|HoneyWorks meets 水萌汐・火威灯・月見るな・日向春|あまのじゃく|小玉ひかり
+1|勇者パーティにかわいい子がいたので、告白してみた。|Lavish!!|吉乃|キミ攻略ゲーム|大宮陽和
+1|異世界の沙汰は社畜次第|Magic|kobore|Back to Back|MORISAKI WIN
+1|真夜中ハートチューン|月に向かって撃て|星街すいせい|声の軌跡|Soala
+1|鎧真伝サムライトルーパー|YOAKE|blank paper|POWER|ONE OR EIGHT
+1|ダーウィン事変|Make Me Wonder|Official髭男dism|Turn It Up|a子
+1|アルネの事件簿|Q.E.D.|Sou|人形の街|小林私
+1|29歳独身中堅冒険者の日常|君が灯してくれた光を今|HoneyWorks feat.Hanon|君の隣は空気が美味しい|HoneyWorks feat.Kotoha
+1|魔王の娘は優しすぎる！！|We Can Do!!|石原夏織|いっこにこにこ|ジャヒー、ドゥ、アーリマン
+1|地獄先生ぬ〜べ〜 第2クール|ERASE|THE ORAL CIGARETTES|MAGICAL|Ayumu Imazu
+1|穏やか貴族の休暇のすすめ。|Gypso|牧島輝|うっすら|直田姫奈
+1|死亡遊戯で飯を食う。|¬Ersterbend|LIN（MADKID）|祈り|藤川千愛
+1|魔都精兵のスレイブ2|光よ、僕に。|鬼頭明里|Cipher Cipher|花澤香菜
+1|透明男と人間女〜そのうち夫婦になるふたり〜|Ding-dong|阿部真央|星眼鏡|石原夏織
+1|エリスの聖杯|Happy Ever After feat. 由薫|鷲尾伶菜|カメリア|田村ゆかり
+1|呪術廻戦 第3期 死滅回游 前編|AIZO|King Gnu|よあけのうた|jo0ji
+1|「お前ごときが魔王に勝てると思うな」と勇者パーティを追放されたので、王都で気ままに暮らしたい|Liberator|PassCode|I need|田中有紀
+1|どうせ、恋してしまうんだ。 第2期|LとR|ME:I|初恋|berry meet
+1|シャンピニオンの魔女|魔法使いの日記|ロス|君は|Ms.OOJA
+1|ハイスクール！奇面組|ファンキースパイス feat.TOMOO|BREIMEN|ステキッ！！|離婚伝説
+1|DARK MOON -黒の月:月の祭壇-|One In A Billion (Japanese Ver.)|ENHYPEN||
+1|ヘルモード ～やり込み好きのゲーマーは廃設定の異世界で無双する～|ハク|あたらよ|Sanctuary|花耶
+1|炎炎ノ消防隊 参ノ章 第2クール|Ignis -イグニス-|西川貴教|Speak of the Devil|Survive Said The Prophet
+1|転生したらドラゴンの卵だった|Gliding Claw|Sizuk|Sky Clipper|導凰 & 朔雀
+1|お気楽領主の楽しい領地防衛|おきらくぜ～しょん|中島怜|Make it|大渕野々花
+1|TRIGUN STARGAZE|ピカレスクヒーロー|ano|スターダスト|FOMARE
+1|デッドアカウント|デッドエンド|五十嵐ハル|来世はどうせ|金子みゆ
+1|人外教室の人間嫌い教師|ニンゲン|オーイシマサヨシ|人間カムトゥルー！|水月鏡花、尾々守一咲、右左美彗、羽根田トバリ
+1|勇者のクズ|GUN POWDER|TOOBOE|メンタルレンタル|紫今
+1|うるわしの宵の月|うるわし|UNISON SQUARE GARDEN|アザレアの風|UNISON SQUARE GARDEN
+1|正反対な君と僕|メガネを外して|乃紫|ピュア feat. 橋本絵莉子|PAS TASTA
+1|カヤちゃんはコワくない|まぼろしの行方|ヰ世界情緒|Playmour feat. カヤちゃん|朔雀 & 導凰
+1|悪役令嬢は隣国の王太子に溺愛される|愛のファンファーレ|高垣彩陽 feat. 城田優|魔法の音|高垣彩陽 feat. 城田優
+1|火喰鳥 羽州ぼろ鳶組|はみだし御免|ポルノグラフィティ|陽炎|大泉洋
+1|地獄楽 第二期|かすかなはな|キタニタツヤ feat. BABYMETAL|PERSONAL|女王蜂
+1|姫様“拷問”の時間です 第2期|Sunday Morning|ILLIT|お姫様にはなれない|『ユイカ』
+1|葬送のフリーレン 第2期|lulu.|Mrs. GREEN APPLE|The Story of Us|milet
+1|メダリスト 第2期|Cold Night|HANA|Rookies|Conton Candy
+1|【推しの子】第3期|TEST ME|ちゃんみな|セレナーデ|なとり
+1|グノーシア|化けの皮 feat. こぼ・かなえる, 重音テト, Giga & TeddyLoid|MAISONdes|FLOOR KILLER|梅田サイファー
+1|SI-VIS: The Sound of Heroes|スーパーノヴァ|SI-VIS|Singing Over|SI-VIS
+4|春夏秋冬代行者 春の舞|Petals|Orangestar|花筏|Orangestar
+4|ドロヘドロ Season2|ゼッタイMUST断面|(K)NoW_NAME:Ayaka Tachibana|Returnトゥ頭(ヘッド)|(K)NoW_NAME:NIKIIE
+4|ようこそ実力至上主義の教室へ 4th Season 2年生編1学期|MONSTER|藍井エイル|ライアーヴェール|ZAQ
+4|最強の王様、二度目の人生は何をする？ Season2|さよならじゃない方がいい|SIX LOUNGE|二つの道|22/7
+4|自動販売機に生まれ変わった俺は迷宮を彷徨う 3rd season|ジハンキズム|ビバラッシュ|めくるめくランデヴー|FUWAMOCO
+4|ガンバレ！中村くん！！|瞬発的に恋しよう|岡村靖幸、中島健人||
+4|逃がした魚は大きかったが釣りあげた魚が大きすぎた件|誓いはキュンと。|HoneyWorks feat.鈴木愛理|DEAD OR LOVE|吉乃
+4|Dr.STONE SCIENCE FUTURE 第3クール|スキンズ|ASIAN KUNG-FU GENERATION|ROCKET|BURNOUT SYNDROMES
+4|氷の城壁|透明|Novelbright|逆様|ポルカドットスティングレイ
+4|また殺されてしまったのですね、探偵様|スターダスト・エウレカ|多次元制御機構よだか|リリテアの歌|リリテア（CV：若山詩音）
+4|灰原くんの強くて青春ニューゲーム|Fly Again!!|前島亜美|ドラマチック逃避行|愛美
+4|リィンカーネーションの花弁|Glitch*|eill|零|Sizuk
+4|霧尾ファンクラブ|FANCLUB|スカートとODD Foot Works|ハーモニー|a子
+4|転生したらスライムだった件 第4期|絵空事|藍井エイル|渇望|CiON
+4|お隣の天使様にいつの間にか駄目人間にされていた件 第2期|君は恋人|オーイシマサヨシ|うれしい！たのしい！大好き！|椎名真昼(CV.石見舞菜香)
+4|スノウボールアース|零-zero-|tuki.|今この胸に滾るのは|ヒグチアイ
+4|黄泉のツガイ|飛ぶ時|Vaundy|飛ぼうよ|yama
+4|あかね噺|人誑し / ひとたらし|桑田佳祐|AKANE On My Mind〜饅頭こわい|桑田佳祐
+4|MAO|HEARTLOUD|Kis-My-Ft2|呪愛|TRUE
+4|魔入りました！入間くん 第4シリーズ|一二三|Penthouse|すーぱー優勝ちゅーーん！|CANDY TUNE
+4|本好きの下剋上 領主の養女|Pages|Little Glee Monster|今も、ありがとう|生田絵梨花
+4|NEEDY GIRL OVERDOSE|INTERNET ANGEL|Aiobahn +81|れびてーしょん|キタニタツヤ
+4|カナン様はあくまでチョロい|初恋モーメント|Faulieu.|ポップ・スナック・ジャンクなHUNNY|あおぎり高校
+4|神の庭付き楠木邸|驚きの子|入野自由|うたまひ|JYOCHO
+4|最強の職業は勇者でも賢者でもなく鑑定士（仮）らしいですよ？|コンパスは透明|緑仙|もーいーかい？|ファントムシータ
+4|メイドさんは食べるだけ|リボン|majiko|しあわせフレーバー|ARCANA PROJECT
+4|ダイヤのA actII -Second Season-|Let’s Go Crazy|Baby Canta|NUMBER|SUPER★DRAGON
+4|魔法の姉妹ルルットリリィ|Bubee|ILLIT|Calling|ルルットリリィ
+4|ゴーストコンサート : missing Songs|業魂REQUIEMER|相葉芹亜（CV：藤寺美徳）|茨の道|オデッセウス(CV.寿美菜子)
+4|ニワトリ・ファイター|What’s a Hero?|DARUMA Rollin’|We’re Loose Stars|高橋哲也
+4|とんがり帽子のアトリエ|風のアンセム feat. suis from ヨルシカ|Eve|ただ美しい呪い|Nakamura Hak
+4|日本三國|火種|キタニタツヤ|誓い|Leina
+4|LIAR GAME|あぶく|ヨルシカ|朝日|Lucky Kilimanjaro
+4|異世界のんびり農家2|It’s a beautiful story|ルールーシー＝ルー ＆ティア|Sunny Steps|緋月ゆい
+4|ポンコツ風紀委員とスカート丈が不適切なJKの話|ヒトリゴト|osage|部屋とガラクタと私|ミーマイナー
+4|自称悪役令嬢な婚約者の観察記録。|ラフレア|宮川愛李|Magic|RLOEVO
+4|マリッジトキシン|Kill or Kiss|平手友梨奈|シャケナベイベー|AKASAKI
+4|クラスで2番目に可愛い女の子と友だちになった|サブマリンユース|reGretGirl|ずっと1番にしてね|コレサワ
+4|左ききのエレン|FUNKIN’ BEAUTIFUL feat.ZORN|ALI|New Walk|紫今
+4|悲劇の元凶となる最強外道ラスボス女王は民の為に尽くします。 Season2|エゴ|レトロリロン|たられば|ガラクタ
+4|女神「異世界転生何になりたいですか」 俺「勇者の肋骨で」|転生願望|終活クラブ|何なんですか？|shallm
+4|レプリカだって、恋をする。|リフレイン|シャイトープ|あわ|Asmi
+4|ただいま、おじゃまされます！|C’est la vie|超特急|さんかくゲーム|『ユイカ』
+4|Re:ゼロから始める異世界生活 4th season 喪失編|Recollect|鈴木このみ feat. Ashnikko|Ender Ember|MYTH & ROID feat. TK（凛として時雨）
+4|彼女、お借りします 第5期|ノンシナリオ・エチュード|雨宮天|204号室|なきごと
+4|オタクに優しいギャルはいない！？|HIDE AND SEEK|i-dle|一生仲仔|三四少女
+4|淡島百景|blue hour|Hana Hope|光|中島美嘉
+4|姫騎士は蛮族の嫁|BEAUTIFUL|前島麻由|シルベキコト|sajou no hana
+4|クジマ歌えば家ほろろ|木漏れ日坂|Galileo Galilei|ほろろ逍遥|角銅真実
+4|神の雫|hate you? love you?|HOKUTO(THE RAMPAGE 吉野北人)|カミノシズク|内田真礼
+4|上伊那ぼたん、酔へる姿は百合の花|芽吹くとき|yonige|感情グラス|上伊那ぼたん、砺波いぶき、郡上かなで、遊佐あかね、北杜やえか、張景嵐
+4|よわよわ先生|COMIT COMET|Daoko|よわよわ つよつよ みにみに こわこわ|鶸村ひより、椋林瑞希、雪下祐樹
+4|キルアオ|ATTITUDE|aespa|KILL SHOT|RIIZE
+4|一畳間まんきつ暮らし！|チャオチャオ（Ciao Ciao）|Sophià la Mode|やわやわNERD 超FreQuency|夢限大みゅーたいぷ
+4|夜桜さんちの大作戦 第2期|What’s “KAZOKU”？|櫻坂46|Shalala|ピラフ星人
+4|杖と剣のウィストリア 第2期|BELIEVERS|ASH DA HERO|リーチライト|シユイ
+4|黒猫と魔女の教室|Cusp|ASCA|ちゅーんあっぷ☆|スピラ・スピカ
+4|愛してるゲームを終わらせたい|君のせいで愛してる|CHiCO with HoneyWorks|リトルワールド|PompadollS
+7|無自覚聖女は今日も無意識に力を垂れ流す|Windmaker|花耶|アンノウンミー|ウタヒメドリーム オールスターズ
+7|ヒロイン？聖女？いいえ、オールワークスメイドです（誇）！|マデュアル↔︎ハート|メロディ・ウェーブ、ルシアナ・ルトルバーグ|ハンドメイド|仲村宗悟
+7|LV999の村人|Not a Hero|藍月なくる&棗いつき|HP|ゆきむら。
+7|落第賢者の学院無双～二度目の転生、Sランクチート魔術師冒険録～|＋ENCOUNT|FLOW|憧憬|TrySail
+7|ワールド イズ ダンシング|終宵|マカロニえんぴつ|名もない花|hockrockb
+7|令和のダラさん|ダラダラ♡ダンシング|ダラさん、三十木谷日向、三十木谷薫、ナレーション|ひなたぼっこ|REIRIE
+7|花ざかりの君たちへ 第2期|FLASHBULB|Omoinotake|花束|Omoinotake
+7|乙女怪獣キャラメリゼ|乙女怪獣|METANICK|オトメノホンキ|HoneyWorks feat.ハコニワリリィ
+7|追放された転生重騎士はゲーム知識で無双する|Awake|SPYAIR|Lv.1職業：人間|ReoNa
+7|ヤニねこ|なんもねえ|忘れらんねえよ|煙とブルー|ネクライトーキー
+7|これ描いて死ね|遺書|キタニタツヤ|コニファー|リーガルリリー
+7|うちの弟どもがすみません|アイコトバ|DISH//|Clover|汐れいら
+7|ヘルモード ～やり込み好きのゲーマーは廃設定の異世界で無双する～ 2nd Season|○✕△□|浪漫派マシュマロ|Firetail|チョーキューメイ
+7|天幕のジャードゥーガル|Stella|SEKAI NO OWARI|星|女王蜂
+7|猫と竜|猫日|suis from ヨルシカ|ただいまの場所|shallm
+7|BLACK TORCH|FREEZE ME UP|SiM|Groooovy|I Don’t Like Mondays.
+7|岩元先輩ノ推薦|BUDDING|THE JET BOY BANGERZ|ココニイル|WOLF HOWL HARMONY
+7|正反対な君と僕 第2期|猫じゃらし|7co|運命の君|Mega Shinnosuke
+7|二十世紀電氣目録 ユーレカ・エヴリカ|ユーレカ・エヴリカ|五阿弥ルナ|Soarin’|Ginger Root
+7|君のことが大大大大大好きな100人の彼女 第3期|大好き♡ずっと永遠に♡|恋太郎ファミリー||
+7|グロウアップショウ ～ひまわりのサーカス団～|ユラリユレル|NOMELON NOLEMON|DAYS!|Aooo
+7|才女のお世話|最最最高級のお世話して|angela|完璧じゃないわたし|前島亜美
+7|魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance|CRIMSON BULLET|水樹奈々|Ephemeral|青木陽菜
+7|鉄鍋のジャン！|火宴|原因は自分にある。||
+7|『きみを愛する気はない』と言った次期公爵様がなぜか溺愛してきます|「いつかちゃんと。」|りりあ。|最終回|sorato
+7|世界最強の後衛 ～迷宮国の新人探索者～|license|Redhair Rosy|終わらない夜の守り方|インナージャーニー
+7|鬼の花嫁|ヒトコト|ClariS|心星|山崎育三郎
+7|株式会社マジルミエ 第2期|ラテマジック|syudou×八木勇征|BooooM!!!|宝鐘マリン
+7|レッツゴー怪奇組|気味が悪いんだからねっ|SWEET STEADY|呪わしてね？|雨穴
+7|ぐらんぶる Season 3|||裸のマーメード|豆柴の大群
+7|転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件|夏に重ねて|DIALOGUE+|Tilt|harmoe
+7|骸骨騎士様、只今異世界へお出掛け中Ⅱ|浪漫街道、お散歩中|PelleK|奇跡は起きない|DIALOGUE+
+7|透明な夜に駆ける君と、目に見えない恋をした。|ひとひら|秦基博|光|櫻井優衣（FRUITS ZIPPER）
+7|最強出涸らし皇子の暗躍帝位争い|Script|BUDDiiS|素敵なかんちがい|くらわん
+7|ブチ切れ令嬢は報復を誓いました。～魔導書の力で祖国を叩き潰します～|Q.E.D.|小倉唯|グッバイ・ララバイ|大西亜玖璃
+7|捨てられ聖女の異世界ごはん旅 隠れスキルでキャンピングカーを召喚しました|Butterfly|INUWASI|Holy Sweet Home|音感れもねゐど
+7|ここは俺に任せて先に行けと言ってから10年がたったら伝説になっていた。|それでも曇天を越えてゆく|sajou no hana|在り来たりな日常と幸運な日々へ|歌手未公開
+7|さよならララ|さよならララ|いきものがかり|Hearts Glow|Hana Hope
+7|炎の闘球女 ドッジ弾子|会心の一劇|ももいろクローバーZ|Welcome to あざとさワールド|i☆Ris
+7|きみが死ぬまで恋をしたい|Amore|ReoNa|エテルネル|sajou no hana
+7|攻殻機動隊 THE GHOST IN THE SHELL|GO GHOST|King Gnu|Blue|MILLENNIUM PARADE
+7|対ありでした。～お嬢さまは格闘ゲームなんてしない～|命短し対する乙女よ|花冷え。|NEW GAME|halca
+7|手札が多めのビクトリア|一進|ハク。|縁のつき|KI_EN
+7|天は赤い河のほとり|暁の空|七海ひろき|Reunion|清水美依紗
+7|鎧真伝サムライトルーパー 第2クール|BAD遺伝子|Dannie May|ばけもん|カラノア
+7|幼女戦記Ⅱ|Why? RED induction|MYTH & ROID|Weiter! Weiter!|ターニャ・デグレチャフ
+7|片田舎のおっさん、剣聖になるⅡ|クレナイノハ|ユニコーン|未完成|BLUE ENCOUNT
+7|クレバテスⅡ-魔獣の王と偽りの勇者伝承-|Foreshadow|前島麻由|Awake Anew|MYTH & ROID
+7|乙女ゲー世界はモブに厳しい世界です2|人生エンドロール|Ando|あしたはあしたのけせらせら！|歌手未公開
+7|いびってこない義母と義姉|雨宿りの憧憬|Lia|クレール|AVAM
+7|盗掘王|SHOW DOWN|QWER|To Be Continued|QWER
+7|スーパーの裏でヤニ吸うふたり|イチジク煙|ずっと真夜中でいいのに。|Fiction|imase
+7|メビウス・ダスト|メビウス|家入レオ|ジレンマ|冨岡愛
+7|領民0人スタートの辺境領主様|||星降る夜の約束|花耶
+7|ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～|Sunny|milet|ホウキボシ|ロクデナシ
+7|花織さんは転生しても喧嘩がしたい|ハイメンテナンスガール|オーイシマサヨシ|ベリーグッド・エンカウント|内田真礼
+7|無職転生Ⅲ ～異世界行ったら本気だす～|光の唄、芽吹の唄|大原ゆい子|祈り、終われば|中島美嘉
+7|逃げ上手の若君 第二期|鬼事|中島健人|ロマンティックがほしいなら|ぼっちぼろまる
+7|BLEACH 千年血戦篇 -禍進譚-|I-BULL|jo0ji|螺旋|9Lana
+7|Re:ゼロから始める異世界生活 4th season 奪還編|Recollect|鈴木このみ feat. Ashnikko|Ender Ember|MYTH & ROID feat. TK（凛として時雨）
+7|スティール・ボール・ラン ジョジョの奇妙な冒険 2nd & 3rd STAGE|SPIN|Kroi|死ぬか生きるか|千葉雄喜
+10|転生貴族、鑑定スキルで成り上がる 第3期|Still Water|佐々木李子|日々を越えて|明くる夜の羊
+10|LEGO ONE PIECE|主題歌：Build It All Up Again|Sean Michael Murray||
+10|新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦|Walls And Bridges|青酢|金環蝕 phenomenal|跡部景吾&忍足侑士
+10|転生したら剣でしたⅡ|DREAM OF BUTTERFLY|FZMZ|バリバリBuddy|花冷え。
+10|FX戦士くるみちゃん|FX戦士くるみちゃん|福賀くるみ (CV:鈴木愛奈)|＄・￥・€（ドル・エン・ユーロ）|福賀くるみ (CV:鈴木愛奈)
+10|氷の城壁 第2期|エスコート|THE BEAT GARDEN|花蔭|Superfly
+10|薬屋のひとりごと 第3期|雲を抜け風下へ私だけ|ヨルシカ|AIYOU|Eve
+10|桃源暗鬼 ～日光・華厳の滝編～|BACKLASH|Hiromitsu Kitayama|手と手|TRACK15
+10|東京リベンジャーズ 三天戦争編|IGNITE|JO1|トリックスター|go!go!vanillas
+10|蒼き伝承 ウェルシュ＆シェダー|僕らの未来へ|影山ヒロノブ＆奥井雅美|オムレツ|影山ヒロノブ
+10|テムパル～アイテムの力～|SATISFY|Re:name|Ray of Emotion|導凰
+10|ケロロ軍曹☆|キライのちスキ！|ano|秘密のパノラマ|PURPLE BUBBLE
+10|転生ゴブリンだけど質問ある？|ハロー|Sou|小さな僕ら|エイハブ
+10|マロニエ王国の七人の騎士|さよならは言わない|yama|マロニエの花が咲く頃に|藤澤慶昌
+10|幻想水滸伝|悲しみさえ大人びて|amazarashi|closed eye sun (feat. たかはしほのか)|Koji Nakamura
+10|ロメリア戦記|暁に鳴る|超学生|Nightfall feat. Maika Loubté|KOHTA YAMAMOTO
+10|転生した大聖女は、聖女であることをひた隠す|Flare of Soul|花耶|STELLAR|ウタヒメドリーム オールスターズ
+10|ブラッククローバー 2nd Season|消えない理由|WANIMA|Yellow Brick Road|ONE OR EIGHT
+10|#ゾンビさがしてます|ラキラキ|すりぃ|ソフトアポカリプス|cadode
+10|バーテックスフォース|シンクロブルー|ClariS|エメラルド|はしメロ
+10|マジカル★エクスプローラー|Remedy|ASCA|Double Wings|ASCA
+10|生徒会にも穴はある！|風の中は走るっきゃないっ！|三月のパンタシア|ぴ|ナナヲアカリ
+10|らんま1/2 第3期|素直未満|ふみの|かわいくない|『ユイカ』
+10|貸した魔力は【リボ払い】で強制徴収|リスクレート|BUDDiiS|いれもの|こたに
+10|アオのハコ Season2|あなたの花の色|aiko|blue in|エルスウェア紀行
+10|アオアシ Season2|Fortress Defense|10-FEET|トライアングル|ヒグチアイ
+10|目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい|UNSTOPPABLE|FLOW|MY WAY|ASTERISM
+10|おじさんはカワイイものがお好き。|LIKE³|八木勇征|尊い♡界隈|前田佳織里
+10|魔法の姉妹ルルットリリィ 第2クール|Swingin’ Magic|ILLIT|どりぃむアラモード|ルルットリリィ
+10|TANK CHAIR-戦車椅子-|DALALA|SiM|SYNC|Daoko
+10|弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった|強気MAX宣言|鈴木このみ|夜明けまでに|伊藤美来
+10|ホテル・インヒューマンズ 第2期|螺旋|GAN (岩田剛典)|スイートピー|ファントムシータ
+10|彼方から|逃光行|原因は自分にある。|光の側で|名無し之太郎
+10|どうも、好きな人に惚れ薬を依頼された魔女です。|かなわない、|センチミリメンタル|まだ嘘にならない|レイニ
+10|PSYREN -サイレン-|WARNING!!|CLAN QUEEN|ICARUS|Who-ya Extended
+10|魔法少女育成計画restart|No tears here|茅原実里|ReMind|Daisy×Daisy
+10|塩対応の佐藤さんが俺にだけ甘い|シュガーソルト|オーイシマサヨシ|初恋リプライ|HoneyWorks feat.星川サラ
+10|凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録|リスポーン!!|角巻わため|ときめきアン・ドゥ・トロワ♪|魔法映像ひろめ隊
+10|Battle Spirits [Re] 絶界の空|Here we are！|JAM Project|パルス|秘めごと
+10|超巡！超条先輩|ザッツ！超常|M!LK|またあした|至福ぽんちょ
+10|追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。|エンバートーチ|sumika|ロールプレイングライフ|Luov
+10|探偵はもう、死んでいる。Season2|この心臓に花束を|心梅|白昼夢|カグラナナ
+10|佐々木とピーちゃん Season2|Unbroken|MADKID|すきぴのおかげ！|のんふぃく！
+10|世界最強の魔女、始めました|影響力∞アイドル|HoneyWorks feat.ハコニワリリィ|星を巡る|ロクデナシ
+10|魔法騎士レイアース|乙女の剣|十明|星灯|Kawaguchi Yurina
+10|獣王武神ダンデヴァイン|残響≠ブラスター|西川貴教|ミカンセイオーディナリー|DayRe:
+10|帰還者の魔法は特別です 第2期|Sorrow|FLOW|Everlasting|krage
+10|てつりょー！meet with 鉄道むすめ|GO! GO! RAILWAY!!|亜咲花|わたし未来線|てつりょー会
+10|とある暗部の少女共棲|Ghost Sequence|East Of Eden|原子崩し（メルトダウナー）|岸田教団＆THE明星ロケッツ
+10|冰剣の魔術師が世界を統べるⅡ|Diamond Dust|Sizuk|COMPRESSION :[|内田真礼
+10|Duel Masters LOST ～断罪の少年～ 第4章|あやかしあやし|伊東歌詞太郎|朔日 feat. 吉乃|月詠み
+10|ホタルの嫁入り|Period|iri|夢心地|TOOBOE
+10|朱色の仮面|Firestarter|MAN WITH A MISSION|声|yutori
+10|恐怖コレクター|カゲボウシ|スガ シカオ|迷路|スガ シカオ
+10|夜桜さんちの大作戦 第2期 第2クール|フォーエバーソング|ハンブレッダーズ|I’m still breathing|KID PHENOMENON
+10|ダイヤのA actⅡ -Second Season- 第2クール|NEVER SAY NEVER AGAIN|GLAY|ROAD TO BE BLUE|OxT
+10|ドラゴンボール超 ビルス|オノガミ|メガテラ・ゼロ|完璧のペキ|ビッケブランカ
+10|信者ゼロの女神サマと始める異世界攻略|未来の足跡|310|Fall in Dream|Suupeas
+10|千歳くんはラムネ瓶のなか 第2クール|咲く|サイダーガール|どこにもいけないまま|aruma
+10|DARK MACHINE THE ANIMATION|存在理由 改|BUCK∞TICK|Galaxy Mode|三代目 J SOUL BROTHERS
+10|dreamland|movin’on|Faulieu.|dream catcher|冨岡愛
+10|サイバーパンク: エッジランナーズ2|10:15 Saturday Night|The Cure|Watson|Petite Meller
+10|わたしの幸せな結婚 特別篇|幸せで涙が出るのは。|りりあ。|プレリュードの手前に 〜for me&you〜|伊東歌詞太郎
+10|フールナイト|Shake! spit out|Tempalay|息|Nowlu
+10|デモンズ・クレスト|シンカ|Ado|ReaL|Soala`.split("\n").map(l=>{const [m,k,...v]=l.split("|");return [m+"|"+k,v]}));
 /* ===== 程式 ===== */
 const Q=[["1","冬番","w"],["4","春番","p"],["7","夏番","s"],["10","秋番","a"]];
 const $=i=>document.getElementById(i), KEY="anime2026";
@@ -497,17 +746,26 @@ for(const [m,name,c] of Q){
   b.append(n,s);b.dataset.m=m;b.onclick=()=>{cur=m;$("find").value="";$("has").checked=$("sq").checked=false;draw()};$("year").append(b);
 }
 /* 介紹：電腦擺隻 mouse 上去有預覽，撳「介紹」睇全文（手機都得） */
-const paras=a=>INTRO[a.jp].trim().split(/\n\s*\n/).map(s=>el("p","",s.trim()));
+const paras=a=>!INTRO[a.jp]?[]:INTRO[a.jp].trim().split(/\n\s*\n/).map(s=>el("p","",s.trim()));
+const more=a=>INTRO[a.jp]||SONG[a.id];
+/* 主題曲：撳歌名去 YouTube 搜尋 */
+function songs(a){
+  const v=SONG[a.id];if(!v)return [];const box=el("div","songs");
+  [["片頭曲 OP",v[0],v[1]],["片尾曲 ED",v[2],v[3]]].forEach(([k,s,by])=>{if(!s)return;const t=s.match(/^(主題歌|片頭曲 OP)：/);if(t){k=t[1];s=s.slice(t[0].length)}
+    const l=el("a","song"),n=el("span","",s);l.target="_blank";l.rel="noopener noreferrer";
+    l.href="https://www.youtube.com/results?search_query="+encodeURIComponent(s+" "+(by==="歌手未公開"?a.jp:by));
+    n.lang="ja";n.append(el("small","",by));l.append(el("b","",k),n,el("i","","YouTube ↗"));box.append(l)});
+  return [box]}
 let timer;
 const hideTip=()=>{clearTimeout(timer);$("tip").hidden=true};
 function openIntro(a){
   hideTip();const B=$("ibody"),h=el("h2","",a.zh),x=el("button","btn","閂咗佢");h.id="ih";
   x.onclick=()=>$("intro").close();
-  B.replaceChildren(h,el("div","meta",a.jp+"　"+a.m+"月 "+a.name),...paras(a),x);
+  B.replaceChildren(h,el("div","meta",a.jp+"　"+a.m+"月 "+a.name),...paras(a),...songs(a),x);
   $("intro").className=a.c;$("intro").showModal();$("intro").scrollTop=0;
 }
 $("intro").onclick=e=>{if(e.target===$("intro"))$("intro").close()};
-function infoBtn(a){const b=el("button","info","介紹");b.setAttribute("aria-label","睇介紹："+a.zh);b.onclick=()=>openIntro(a);return b}
+function infoBtn(a){const t=INTRO[a.jp]?"介紹":"歌曲",b=el("button","info",t);b.setAttribute("aria-label",t+"："+a.zh);b.onclick=()=>openIntro(a);return b}
 function seqLink(a){
   const [msg,h]=SEQ[a.jp],l=el("a","seq");l.target="_blank";l.rel="noopener noreferrer";
   l.href=h?"https://x.com/"+h:"https://x.com/search?q="+encodeURIComponent(a.jp.replace(/ (TVSP|第4章)$/,"")+" 公式");
@@ -515,7 +773,7 @@ function seqLink(a){
 function hover(node,a){
   if(!matchMedia("(hover:hover)").matches)return;
   node.onmouseenter=()=>{clearTimeout(timer);timer=setTimeout(()=>{
-    const T=$("tip"),r=node.getBoundingClientRect();T.className=a.c;T.replaceChildren(...paras(a));T.hidden=false;
+    const T=$("tip"),r=node.getBoundingClientRect();T.className=a.c;T.replaceChildren(...paras(a),...songs(a));T.hidden=false;
     const w=T.offsetWidth,h=T.offsetHeight;
     let x=r.right+8;if(x+w>innerWidth-8)x=r.left-w-8;
     let y=r.top;if(x<8){x=Math.max(8,Math.min(r.left,innerWidth-w-8));y=r.bottom+8}
@@ -545,7 +803,7 @@ function draw(){
       const w=el("div","it"),l=el("label"),i=el("input"),d=el("div","",a.zh);i.type="checkbox";i.checked=seen.has(a.id);
       i.onchange=()=>{i.checked?seen.add(a.id):seen.delete(a.id);save();counts()};
       if(a.jp!==a.zh){const j=el("small","",a.jp);j.lang="ja";d.append(j)}
-      l.append(i,d);w.append(l);if(INTRO[a.jp]){w.append(infoBtn(a));hover(w,a)}if(SEQ[a.jp])w.append(seqLink(a));set.append(w);
+      l.append(i,d);w.append(l);if(more(a)){w.append(infoBtn(a));hover(w,a)}if(SEQ[a.jp])w.append(seqLink(a));set.append(w);
     }
     L.append(sec);
   }
@@ -586,7 +844,7 @@ function table(){
   for(const [m,n,c] of Q){
     const ys=picked(m);if(!ys.length)continue;
     const B=el("tbody",c),r=el("tr"),h=el("th","",m+"月 "+n+"（"+ys.length+" 套）");h.colSpan=4;r.append(h);B.append(r);
-    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(INTRO[a.jp])z.append(infoBtn(a));if(a.jp!==a.zh)z.append(el("small","",a.jp));if(SEQ[a.jp])z.append(seqLink(a));
+    for(const a of ys){const r=el("tr"),z=el("td","",a.zh);if(more(a))z.append(infoBtn(a));if(a.jp!==a.zh)z.append(el("small","",a.jp));if(SEQ[a.jp])z.append(seqLink(a));
       r.append(el("td","",++i),z,el("td","jp",a.jp),el("td","",a.d));B.append(r)}
     T.append(B);
   }
